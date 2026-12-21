@@ -1,0 +1,6 @@
+{"cell": "s100_split_cp_a0.2", "returncode": 0, "seconds": 31.934, "at": "06:22:50"}
+{"cell": "s100_split_cp_a0.05", "returncode": 0, "seconds": 32.85, "at": "06:22:50"}
+{"cell": "s101_split_cp_a0.05", "returncode": 0, "seconds": 32.919, "at": "06:22:51"}
+{"cell": "s101_split_cp_a0.2", "returncode": 0, "seconds": 33.127, "at": "06:22:51"}
+{"cell": "s100_cp_mda_nested_a0.05", "returncode": 0, "seconds": 43.53, "at": "06:23:01"}
+{"cell": "s100_cp_mda_nested_a0.2", "returncode": 0, "seconds": 44.733, "at": "06:23:02"}

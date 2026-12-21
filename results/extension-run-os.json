@@ -1,0 +1,83 @@
+{
+ "ran": true,
+ "amendment": "AMENDMENT-4.md",
+ "seal": "results/freeze-amendment-4.json (sealed 2026-12-14T02:34:34+0530; the file's own text says 02:41, which is wrong: the seal time is the record)",
+ "command": "cd ../../toolkit && PRT_HEAVY_GB=2 python3 -m prt heavy -- ./environment/.venv/bin/python ./src/run_os.py ./results/os-run1 --alphas 0.05 --workers 6",
+ "analysis_command": "./environment/.venv/bin/python ./src/analyze_os.py ./results/os-run1 ./results/os-run1-summary.json",
+ "started": "2026-12-14T02:34:43+0530",
+ "finished": "2026-12-14T02:49:52+0530",
+ "exit_code": 0,
+ "cells": 100,
+ "cells_ok": 100,
+ "failed_cells": [],
+ "group": "split_cp_os|0.05 (seeds 200 to 299)",
+ "n_seeds": 100,
+ "evaluations_mean": 608.78,
+ "estimates": {
+  "clean_holdout": {
+   "mean": 95.5315,
+   "lo": 95.018,
+   "hi": 96.018
+  },
+  "drop_in": {
+   "mean": 4.0364,
+   "lo": 3.6182,
+   "hi": 4.4818
+  },
+  "drop_hold": {
+   "mean": 2.8288,
+   "lo": 2.3063,
+   "hi": 3.3784
+  },
+  "optimism": {
+   "mean": 1.2075,
+   "lo": 0.6584,
+   "hi": 1.7235
+  },
+  "placebo_drop_hold": {
+   "mean": 2.0721,
+   "lo": 1.7477,
+   "hi": 2.4144
+  },
+  "excess_hold": {
+   "mean": 0.7568,
+   "lo": 0.3153,
+   "hi": 1.2162
+  },
+  "colmatch_drop_in": {
+   "mean": 3.4273,
+   "lo": 3.0636,
+   "hi": 3.8273
+  },
+  "colmatch_drop_hold": {
+   "mean": 2.3514,
+   "lo": 1.9099,
+   "hi": 2.8198
+  },
+  "colmatch_residual": {
+   "mean": 0.4775,
+   "lo": 0.0721,
+   "hi": 0.8829
+  },
+  "missing_rate": {
+   "mean": 22.3258,
+   "lo": 20.7376,
+   "hi": 23.8507
+  }
+ },
+ "unrun": [
+  "Split CP at alpha 0.2 under the order statistic: cd ../../toolkit && PRT_HEAVY_GB=2 python3 -m prt heavy -- ./environment/.venv/bin/python ./src/run_os.py ./results/os-run2-a0.2 --alphas 0.2 --workers 6"
+ ],
+ "outputs": [
+  "results/os-run1/progress.jsonl",
+  "results/os-run1/summary.json",
+  "results/os-run1/cells",
+  "results/os-run1/receipts",
+  "results/os-run1.log",
+  "results/os-run1.started",
+  "results/os-run1.finished",
+  "results/os-run1-summary.json",
+  "results/os-run1-analyze.log"
+ ],
+ "receipts": 100
+}

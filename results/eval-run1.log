@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "./src/run_cohort.py", line 71, in <module>
+    main()
+  File "./src/run_cohort.py", line 62, in main
+    results = list(ex.map(one, todo))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 608, in result_iterator
+    yield fs.pop().result()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 445, in result
+    return self.__get_result()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 390, in __get_result
+    raise self._exception
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/thread.py", line 52, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "./src/run_cohort.py", line 53, in one
+    rc = integrity.run_with_receipt([py, worker, str(s), m, str(a), out],
+  File "../../toolkit/prt/integrity.py", line 104, in run_with_receipt
+    with open_new(receipt_path, "xb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:
+  File "../../toolkit/prt/integrity.py", line 59, in open_new
+    return open(path, mode)
+OSError: [Errno 28] No space left on device: './results/eval-run1/receipts/s157_cp_mda_nested_a0.05.json.gz'
+exit 1

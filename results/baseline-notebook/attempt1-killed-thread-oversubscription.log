@@ -1,0 +1,11 @@
+Start Beam Search...
+Beam search rounds:   0%|          | 0/2 [00:00<?, ?it/s]
+Round 1 candidates:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Expanding candidate ['Y']:   0%|          | 0/8 [00:00<?, ?it/s][A[A
+
+Expanding candidate ['Y']:  12%|█▎        | 1/8 [00:13<01:32, 13.23s/it][A[A
+
+Expanding candidate ['Y']:  25%|██▌       | 2/8 [01:13<04:06, 41.03s/it][A[A/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/multiprocessing/resource_tracker.py:216: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+killed at 01:05:48: BLAS threads oversubscribed (716% CPU, load 86) while the dev slice ran; rerun with 1 BLAS thread

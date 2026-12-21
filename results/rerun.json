@@ -1,0 +1,52 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh venv built from the sealed environment/uv.lock with `uv sync --frozen --no-cache` into private/rerun-env/.venv/bin/python (uv cache disabled, wheels downloaded again; same 25 packages as environment/.venv); no __pycache__ in src/ before the run; workers get one BLAS thread and PYTHONHASHSEED=0 from the runner",
+ "commands": [
+  "cd environment && UV_PROJECT_ENVIRONMENT=./private/rerun-env/.venv uv sync --frozen --no-cache --no-install-project -p /usr/bin/python3",
+  "cd ../../toolkit && python3 -m prt heavy -- ./private/rerun-env/.venv/bin/python ./src/run_cohort.py eval ./results/eval-run2 --workers 6",
+  "./private/rerun-env/.venv/bin/python ./src/analyze.py ./results/eval-run2 ./results/eval-run2-summary.json",
+  "./private/rerun-env/.venv/bin/python ./scripts/secondary.py ./results/eval-run2 ./results/eval-run2-secondary.json",
+  "./private/rerun-env/.venv/bin/python ./scripts/flag_auc.py ./results/eval-run2 ./results/eval-run2-flag-auc.json",
+  "python3 validate/compare_rerun.py results/rerun.json"
+ ],
+ "compared": [
+  "results/eval-run2/cells/*.json: every field except seconds, exact equality, 400 cells",
+  "results/eval-run2-summary.json vs results/eval-run1c-summary.json: every field except run_dir",
+  "results/eval-run2-secondary.json vs results/eval-run1c-secondary.json: every field except run_dir",
+  "results/eval-run2-flag-auc.json vs results/eval-run1c-flag-auc.json: every field except run_dir",
+  "results/eval-run2/receipts: every command runs the fresh venv python and exits 0"
+ ],
+ "excluded_fields": [
+  "seconds",
+  "run_dir"
+ ],
+ "tolerances": {
+  "per-cell values": "exact (PROTOCOL.md Rerun tolerance)",
+  "primary optimism if any cell differs": "0.1 coverage points"
+ },
+ "cells_primary": 400,
+ "cells_rerun": 400,
+ "values_compared": 10000,
+ "receipts_not_fresh_or_failed": [],
+ "progress_all_exit_0": true,
+ "analysis_differences": {
+  "results/eval-run2-summary.json": [],
+  "results/eval-run2-secondary.json": [],
+  "results/eval-run2-flag-auc.json": []
+ },
+ "primary_optimism": {
+  "primary_run": {
+   "mean": 1.4139,
+   "lo": 0.9179,
+   "hi": 1.8936
+  },
+  "rerun": {
+   "mean": 1.4139,
+   "lo": 0.9179,
+   "hi": 1.8936
+  }
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0
+}

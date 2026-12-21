@@ -1,0 +1,88 @@
+{
+ "saved_vs_ours": {
+  "clean_auc": {
+   "saved": 0.8248880584260958,
+   "ours": 0.8248880584260958,
+   "exact": true
+  },
+  "clean_eod": {
+   "saved": -0.1785319152947205,
+   "ours": -0.1785319152947205,
+   "exact": true
+  },
+  "auc_pattern": {
+   "saved": [
+    "hours",
+    "relationship",
+    "Y"
+   ],
+   "ours": [
+    "hours",
+    "relationship",
+    "Y"
+   ],
+   "exact": true
+  },
+  "auc_worst": {
+   "saved": 0.6849320375075483,
+   "ours": 0.6849320375075483,
+   "exact": true
+  },
+  "auc_drop": {
+   "saved": 0.13995602091854753,
+   "ours": 0.13995602091854753,
+   "exact": true
+  },
+  "eod_pattern": {
+   "saved": [
+    "gender",
+    "Y"
+   ],
+   "ours": [
+    "gender",
+    "Y"
+   ],
+   "exact": true
+  },
+  "eod_worst": {
+   "saved": -0.46344409240728646,
+   "ours": -0.46344409240728646,
+   "exact": true
+  },
+  "eod_increase": {
+   "saved": 0.28491217711256595,
+   "ours": 0.28491217711256595,
+   "exact": true
+  }
+ },
+ "all_exact": true,
+ "ours": {
+  "n_train": 1508,
+  "n_test": 1506,
+  "clean_auc": 0.8248880584260958,
+  "clean_eod": -0.1785319152947205,
+  "budget": 150,
+  "auc_seconds": 44.24,
+  "auc_pattern": [
+   "hours",
+   "relationship",
+   "Y"
+  ],
+  "auc_worst": 0.6849320375075483,
+  "auc_drop": 0.13995602091854753,
+  "eod_seconds": 36.31,
+  "eod_pattern": [
+   "gender",
+   "Y"
+  ],
+  "eod_worst": -0.46344409240728646,
+  "eod_increase": 0.28491217711256595
+ },
+ "versions": {
+  "python": "3.9.6",
+  "numpy": "1.23.4",
+  "pandas": "1.5.0",
+  "sklearn": "1.3.0",
+  "optuna": "4.0.0"
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "pairs": [
+  {
+   "name": "light ink on bg",
+   "fg": "#26261f",
+   "bg": "#f7f6f2",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on bg",
+   "fg": "#5d5c52",
+   "bg": "#f7f6f2",
+   "kind": "text"
+  },
+  {
+   "name": "light link on bg",
+   "fg": "#4d6b2f",
+   "bg": "#f7f6f2",
+   "kind": "text"
+  },
+  {
+   "name": "light Savage mark on bg",
+   "fg": "#a3600a",
+   "bg": "#f7f6f2",
+   "kind": "ui"
+  },
+  {
+   "name": "light random mark on bg",
+   "fg": "#2f6aa8",
+   "bg": "#f7f6f2",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on bg",
+   "fg": "#4d6b2f",
+   "bg": "#f7f6f2",
+   "kind": "ui"
+  },
+  {
+   "name": "light ink on surface",
+   "fg": "#26261f",
+   "bg": "#ecebe4",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on surface",
+   "fg": "#5d5c52",
+   "bg": "#ecebe4",
+   "kind": "text"
+  },
+  {
+   "name": "light link on surface",
+   "fg": "#4d6b2f",
+   "bg": "#ecebe4",
+   "kind": "ui"
+  },
+  {
+   "name": "light Savage mark on surface",
+   "fg": "#a3600a",
+   "bg": "#ecebe4",
+   "kind": "ui"
+  },
+  {
+   "name": "light random mark on surface",
+   "fg": "#2f6aa8",
+   "bg": "#ecebe4",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on surface",
+   "fg": "#4d6b2f",
+   "bg": "#ecebe4",
+   "kind": "ui"
+  },
+  {
+   "name": "light button label on accent",
+   "fg": "#f7f6f2",
+   "bg": "#4d6b2f",
+   "kind": "text"
+  },
+  {
+   "name": "light text on brand band",
+   "fg": "#f7f6f2",
+   "bg": "#4d6b2f",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink on bg",
+   "fg": "#f2f1ea",
+   "bg": "#1c1c17",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on bg",
+   "fg": "#a8a79c",
+   "bg": "#1c1c17",
+   "kind": "text"
+  },
+  {
+   "name": "dark link on bg",
+   "fg": "#97b77b",
+   "bg": "#1c1c17",
+   "kind": "text"
+  },
+  {
+   "name": "dark Savage mark on bg",
+   "fg": "#b98430",
+   "bg": "#1c1c17",
+   "kind": "ui"
+  },
+  {
+   "name": "dark random mark on bg",
+   "fg": "#4a83bf",
+   "bg": "#1c1c17",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on bg",
+   "fg": "#97b77b",
+   "bg": "#1c1c17",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink on surface",
+   "fg": "#f2f1ea",
+   "bg": "#26261f",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on surface",
+   "fg": "#a8a79c",
+   "bg": "#26261f",
+   "kind": "text"
+  },
+  {
+   "name": "dark link on surface",
+   "fg": "#97b77b",
+   "bg": "#26261f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark Savage mark on surface",
+   "fg": "#b98430",
+   "bg": "#26261f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark random mark on surface",
+   "fg": "#4a83bf",
+   "bg": "#26261f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on surface",
+   "fg": "#97b77b",
+   "bg": "#26261f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button label on accent",
+   "fg": "#1c1c17",
+   "bg": "#97b77b",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on brand band",
+   "fg": "#1c1c17",
+   "bg": "#97b77b",
+   "kind": "text"
+  },
+  {
+   "name": "light band text on deep moss",
+   "fg": "#f7f6f2",
+   "bg": "#3f5826",
+   "kind": "text"
+  },
+  {
+   "name": "light focus ring (ink) on bg",
+   "fg": "#26261f",
+   "bg": "#f7f6f2",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring (ink) on bg",
+   "fg": "#f2f1ea",
+   "bg": "#1c1c17",
+   "kind": "ui"
+  }
+ ]
+}

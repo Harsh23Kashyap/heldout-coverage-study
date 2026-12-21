@@ -1,0 +1,50 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./src/run_cohort.py eval ./results/eval-run1c --workers 6",
+ "analysis_command": "./environment/.venv/bin/python ./src/analyze.py ./results/eval-run1c ./results/eval-run1c-summary.json",
+ "started": "2026-12-09T06:25:37+0530",
+ "finished": "2026-12-09T07:14:59+0530",
+ "exit_code": 0,
+ "cells": 400,
+ "cells_ok": 400,
+ "failed_cells": [],
+ "seal_checked": "prt.integrity.check_seal returned no changes before the run and before this record",
+ "amendments": [
+  "AMENDMENT-1.md",
+  "AMENDMENT-2.md"
+ ],
+ "stopped_runs_kept": {
+  "results/eval-run1": "233 of 400 cells, disk full at 02:49:29, exit 1 (AMENDMENT-1.md)",
+  "results/eval-run1b": "6 of 400 cells, session stopped after the restart, no exit code (AMENDMENT-2.md)"
+ },
+ "stopped_runs_match_primary": "239 of 239 finished cells equal on every field except seconds (results/eval-run1c-vs-stopped-runs.json)",
+ "primary_endpoint": {
+  "group": "split_cp|0.05",
+  "n_seeds": 100,
+  "optimism_points": {
+   "mean": 1.4139,
+   "lo": 0.9256,
+   "hi": 1.8998
+  },
+  "target": "95% bootstrap lower end above 0",
+  "target_met": true,
+  "outcome": "B: optimism above zero; held-out drop real and above the MCAR control"
+ },
+ "outputs": [
+  "results/eval-run1c/progress.jsonl",
+  "results/eval-run1c/summary.json",
+  "results/eval-run1c/cells",
+  "results/eval-run1c/receipts",
+  "results/eval-run1c.log",
+  "results/eval-run1c-summary.json",
+  "results/eval-run1c-analyze.log",
+  "results/eval-run1c-vs-stopped-runs.json",
+  "results/eval-run1c-secondary.json",
+  "results/eval-run1c-flag-auc.json"
+ ],
+ "receipts": 400,
+ "not_yet": [
+  "separate validator (validate/), not written by this stage",
+  "full clean rerun into results/eval-run2"
+ ]
+}

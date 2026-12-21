@@ -1,0 +1,16 @@
+{
+ "label": "amendment-4",
+ "sealed_at": "2026-12-14T02:34:34+0530",
+ "files": {
+  "AMENDMENT-4.md": "678912c729f517b7a62dded53f85c054b525ab7e09db4f0fc255c76647d59da4",
+  "environment/uv.lock": "b75e92666751812a76cecaf77d096c42febf911dfa945fc9f45cd28eeba16ce6",
+  "src/analyze.py": "209185b1e62f956913709e0b359d932d66c8ece8fc412a09c9dda3c358c085ac",
+  "src/analyze_os.py": "0b86edf58f7777af611a445103a7828f99126fe906d74acb05c5fafa562dcdb3",
+  "src/colmatch.py": "12ae2f06379752fc5d5d163fbb6d1c54cb4e65e13f0570a19b19636cd60cb897",
+  "src/cpstress.py": "f12af62ca35872108fbdbc73e0f6c64a9b5319ad313b9a8e04f273330adf1331",
+  "src/run_os.py": "93d150e6bf5628af7f1e3c2f115b20bd5c1d090dd6f9ea35374b24db48680c0e",
+  "src/third_party/savage/err_injection.py": "2799234836c457180516cfd8a8f523cc920e1faa45749caa72cfaca71681b700",
+  "src/third_party/savage/savage.py": "82fc4d2265d702153999fe3c2b200220f9ec69766df7f4eabd3733ba201e80d6",
+  "src/worker_os.py": "ac11f3654cb675a3fc438d97df5a10a5681adbcc44504cafa79a83f77a5347b8"
+ }
+}

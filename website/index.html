@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Savage coverage study: the drop checked on held-out rows</title>
+<meta name="description" content="A reproduction of the Savage stress test on the Diabetes data, with every corruption scored again on 111 rows its search never saw, over 100 seeds.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Savage's coverage drop, checked on held-out rows">
+<meta property="og:description" content="The Savage conformal coverage test rebuilt, then scored on untouched rows against a random-missingness control.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coverage ruler: Split CP at alpha 0.05, paper and rebuild, clean against corrupted">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f6f2">
+<meta name="site-kind" content="tech">
+<meta name="page-type" content="product">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<!-- palette and type from start.mjs brand (owner's moss palette in place of the dealt mint); the font names are the
+     self-hosted @fontsource families -->
+<style>
+:root {
+  --p-bg: #f7f6f2; --p-surface: #ecebe4; --p-ink: #26261f; --p-muted: #5d5c52;
+  --p-accent: #4d6b2f; --p-accent-ink: #f7f6f2; --p-action: #4d6b2f; --p-action-ink: #f7f6f2;
+  --p-inv-bg: #26261f; --p-inv-surface: #32322b; --p-inv-ink: #f7f6f2; --p-inv-muted: #a0a09a;
+  --p-inv-accent: #f7f6f2; --p-inv-accent-ink: #26261f; --p-inv-action: #f7f6f2; --p-inv-action-ink: #26261f;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-text: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.012em;
+  --display-tracking-xl: -0.016em;
+  --ly-scale: 1.12;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js"><link rel="modulepreload" href="/assets/moments/lib.js"><link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
+</head>
+<body>
+<!-- type: product (kind tech)
+     deal: hero product (the coverage ruler on the stage), nav centre (re-dealt from nav-cards: no photographs for its
+     panel), close type, footer columns, rhythm brand-band (the limits section), buttons solid, mark wordmark
+     moments: pinned-chapters on #method -->
+<header class="nav nav--centre">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#main">Savage coverage study</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#paper">Paper</a></div>
+      <div class="nav__item"><a class="nav__link" href="#method">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="#control">Results</a></div>
+      <div class="nav__item"><a class="nav__link" href="#limits">Limits</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#records">Compare seed records</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Savage's drop, checked on held-out rows</h1>
+          <!-- the lead stands from the first paint and settles with the ruler (data-enter-media), so the largest text
+               on the first screen paints with the first frame; the h1 still rises and the buttons fade in -->
+          <p class="hero__lead" data-enter-media>We rescored Savage’s choice on 111 unseen Diabetes rows. For Split CP at alpha 0.05, its extra coverage loss over a column-matched random control remained unresolved under the seed-and-row bootstrap.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="#records">Compare seed records<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#method">Read the method</a></div>
+      </div>
+      <div class="hero__stage ruler-stage">
+        <!--figure:hero-ruler-->
+        <p class="stage-note">Saved example, seed 102: Savage blanked sex in 66 of 221 training rows where sex is 2 and Y is 74.9 to 282.6; held-out coverage went from 105 to 103 of 111 rows.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="paper" aria-labelledby="paper-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 stack">
+        <div class="section-head">
+          <h2 id="paper-h">The Savage paper's coverage test</h2>
+        </div>
+        <p>Zhu, Xu, Lorenzi, Glavic and Salimi (PVLDB 18(11), 2025) ask how far a data error chosen on purpose can push a machine learning pipeline. Savage searches for a pattern of rows, set by value ranges on up to three columns and the label, and blanks one column in those rows, up to 30% of the training rows.</p>
+        <p>Section 5.3.2 applies it to conformal prediction on one dataset of 442 rows. Split CP and CP-MDA-Nested, a method built for missing values, both lose coverage. The released code has no conformal pipeline and no Diabetes loader, so both pipelines were rebuilt from the paper and the MIT reference code of Zaffran et al. (2023).</p>
+        <!--figure:paper-->
+      </div>
+      <div class="span-6 start-7 stack">
+        <h3>Tables 7 and 8 against the rebuild, 100 seeds</h3>
+        <div class="scroll-region" role="region" aria-label="Paper and rebuild coverage table" tabindex="0">
+          <table class="tbl">
+            <thead><tr><th scope="col">Method, alpha</th><th scope="col">Paper, clean to corrupted</th><th scope="col">Rebuild, search rows</th><th scope="col">Drop, paper and rebuild</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Split CP, 0.05</th><td>96.2 to 91.7</td><td>95.41 to 91.46</td><td>4.5 and 3.95</td></tr>
+              <tr><th scope="row">Split CP, 0.2</th><td>80 to 70.8</td><td>80.66 to 74.11</td><td>9.2 and 6.55</td></tr>
+              <tr><th scope="row">CP-MDA-Nested, 0.05</th><td>95 to 89</td><td>95.10 to 89.65</td><td>6.0 and 5.45</td></tr>
+              <tr><th scope="row">CP-MDA-Nested, 0.2</th><td>81.6 to 73.5</td><td>80.14 to 70.95</td><td>8.1 and 9.19</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>How the reproduction was run</h3>
+        <p class="repro">The released Adult example notebook reproduces all 8 saved values exactly, among them clean AUC 0.8248880584260958 and worst-case AUC 0.6849320375075483, with Python 3.9.6, numpy 1.23.4, pandas 1.5.0, scikit-learn 1.3.0 and optuna 4.0.0 (a guessed version). The imputer branch of the released pipelines.py raises NameError; no released file was patched. On 5 development seeds Split CP at alpha 0.05 gave 95.27 and 91.82 (Table 7: 96.2 ± 1.1 and 91.7 ± 2.1), and 12 of 12 rows of Tables 7 and 8 fell in the 95% band on levels.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="method-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="method-h">The held-out check, step by step on seed 102</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Split each seed into 3 row sets</h3>
+            <p>Each seed splits the 442 rows into 221 training rows, 110 search rows and 111 held-out rows, fixed before any run.</p>
+            <figure class="mo-pc__visual"><div class="win" role="img" aria-label="Seed 102: 221 training rows, 110 search rows, 111 held-out rows">
+              <div class="win__bar"><span class="win__seg win__seg--train" style="--w:221">221 training</span><span class="win__seg win__seg--search" style="--w:110">110 search</span><span class="win__seg win__seg--hold" style="--w:111">111 held-out</span></div>
+              <p class="win__line">Savage scores only the 110 search rows.</p>
+            </div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Savage keeps its worst corruption</h3>
+            <p>The released search tries 635 patterns on seed 102 and keeps the one with the lowest coverage on the search rows.</p>
+            <figure class="mo-pc__visual"><div class="win" role="img" aria-label="Seed 102: sex blanked in 66 of 221 rows where sex is 2 and Y is 74.9 to 282.6; search coverage 106 to 102 of 110">
+              <p class="win__rule"><span>blank</span> sex <span>where</span> sex = 2 <span>and</span> 74.9 &le; Y &le; 282.6</p>
+              <div class="tally" style="--n:110;--a:106;--b:102"><span class="tally__label">Search rows covered</span><span class="tally__track"><span class="tally__clean"></span><span class="tally__corrupt"></span></span><span class="tally__nums">106 to 102 of 110</span></div>
+              <p class="win__line">66 of 221 training rows blanked.</p>
+            </div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Score Savage's pick on rows nobody searched</h3>
+            <p>The chosen corruption is scored on the 111 held-out rows, beside the best of 635 random draws with as many rows blanked.</p>
+            <figure class="mo-pc__visual"><div class="win" role="img" aria-label="Seed 102 held-out coverage: clean 105, Savage 103, random control 104, of 111 rows">
+              <div class="tally" style="--n:111;--a:105;--b:103"><span class="tally__label">Held-out, Savage</span><span class="tally__track"><span class="tally__clean"></span><span class="tally__corrupt"></span></span><span class="tally__nums">105 to 103 of 111</span></div>
+              <div class="tally tally--random" style="--n:111;--a:105;--b:104"><span class="tally__label">Held-out, random</span><span class="tally__track"><span class="tally__clean"></span><span class="tally__corrupt"></span></span><span class="tally__nums">105 to 104 of 111</span></div>
+            </div></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="control" aria-labelledby="control-h">
+    <div class="wrap study__wrap">
+      <div class="group study__a">
+        <div class="section-head">
+          <h2 id="control-h">Split CP at alpha 0.05: Savage against a column-matched random control</h2>
+          <p>This control blanks Savage's own column in as many random training rows, with as many looks, and keeps its worst draw on the search rows. Only the row pattern differs; Section 5.3.2 names that pattern as the cause.</p>
+        </div>
+        <div class="stack study__text">
+          <h3>Held-out drop, Savage minus this control</h3>
+          <p>Over 100 of 100 seeds, Savage's held-out drop is larger by 0.59 points (0.15 to 1.04 over seeds; -0.02 to 1.22 with the 442 rows resampled too). The sealed reading needs both above 0, so at 111 held-out rows a seed the two cannot yet be told apart. One row is 0.90 points.</p>
+          <h3>Savage's residual under the order statistic</h3>
+          <p>Rescored, it is 0.51 (0.09 to 0.95; -0.06 to 1.13 with rows); end to end on fresh seeds 200 to 299, 0.48 (0.07 to 0.88, seeds only). This control's held-out drop is 1.95 (1.58 to 2.32) against Savage's 2.53.</p>
+        </div>
+      </div>
+      <div class="group study__b"><!--figure:residual--></div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="study" aria-labelledby="study-h">
+    <div class="wrap study__wrap">
+      <div class="group study__a">
+        <div class="section-head">
+          <h2 id="study-h">Split CP at alpha 0.05: search rows against untouched rows</h2>
+          <p>Over 100 of 100 seeds, the drop on the 110 search rows is 3.95 points (3.57 to 4.33). On the 111 untouched rows the same corruption costs 2.53 points (2.07 to 3.00).</p>
+        </div>
+        <div class="stack study__text">
+          <h3>Savage's selection on the scored rows</h3>
+          <p>Choosing the corruption on the rows that are then scored adds 1.41 points (0.93 to 1.90), or 0.91 (0.43 to 1.36) under the order-statistic rescore. It grows as fewer rows score each candidate. The paper does not say whether it scored coverage on the search rows; we infer it did and ask the authors.</p>
+          <h3>Savage's excess over a random column</h3>
+          <p>A control that blanks a random column in random rows loses 1.85 points (1.50 to 2.21) on untouched rows. Savage's drop exceeds this random-column, random-row best-of-K control by 0.68 (0.24 to 1.13), which mixes column choice with the row pattern.</p>
+        </div>
+      </div>
+      <div class="group study__b"><!--figure:slope--></div>
+    </div>
+  </section>
+
+  <section class="section" id="settings" aria-labelledby="settings-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="settings-h">All four settings, 100 seeds each: coverage points lost</h2>
+        <p>Split CP at alpha 0.05 is primary; the other three are exploratory, with seed intervals and no decision rule.</p>
+      </div>
+      <!--figure:groups-->
+    </div>
+  </section>
+
+  <section class="section" id="records" aria-labelledby="records-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="records-h">Seed records of the Savage search</h2>
+        <p>Open any of the 400 records of the primary run.</p>
+      </div>
+      <p id="status" class="rec-status" role="status" aria-live="polite" aria-busy="true">Loading the 400 seed records</p>
+      <div id="error" class="rec-error" hidden>
+        <p>The seed records did not load. Check the connection and try again.</p>
+        <button id="retry" class="btn btn--secondary" type="button">Retry</button>
+      </div>
+      <noscript><p>The record explorer needs JavaScript. The figures above are static and the records are in data.json.</p></noscript>
+      <div id="app" class="rec" hidden></div>
+    </div>
+  </section>
+
+  <section class="section" id="checks" aria-labelledby="checks-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="checks-h">Three checks on the Split CP result at alpha 0.05</h2>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6 stack">
+          <h3>The label-free flag</h3>
+          <p>A 5-fold cross-validated logistic regression predicts, from the other 9 columns alone, which rows of the corrupted column are missing. Over 99 seeds its AUC averages 0.723 (0.704 to 0.741) on Savage corruptions and 0.495 (0.480 to 0.510) on the random-column control; it scores below 0.6 on 10 of 99 Savage corruptions (Clopper-Pearson 5.0% to 17.8%). Its Spearman correlation with the held-out drop is 0.09 (-0.09 to 0.27; chance 0): the flag sees missingness that depends on other columns, and its value does not track lost coverage.</p>
+          <!--figure:flag-->
+        </div>
+        <div class="span-6 start-7 stack">
+          <h3>Quantile definition and 10 noise redraws</h3>
+          <p>With the order-statistic quantile in place of numpy's linear interpolation, clean held-out coverage rises from 94.76 to 95.32. Rescoring the same corruptions gives a selection share of 0.91 (0.43 to 1.36) and a held-out drop of 2.58 (2.12 to 3.04); run end to end on fresh seeds 200 to 299, the share is 1.21 (0.66 to 1.72). Ten fresh noise draws give a held-out drop of 2.30 (1.85 to 2.79), against 2.53 with Savage's own draw (seed 42).</p>
+          <!--figure:checks-->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-brand" id="limits" aria-labelledby="limits-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 stack">
+        <div class="section-head"><h2 id="limits-h">Limits and validation of the Savage rebuild</h2></div>
+        <ul class="rows plain">
+          <li>One dataset, one 30% budget, linear base models and missing values only; every interval is conditional on the one 442-row dataset. The paper's test-set size, base regressor and calibration source are unstated, so these numbers describe this setup.</li>
+          <li>A second implementation, sharing no study code, rescored the recorded patterns: 2800 of 2800 per-cell values on 400 cells, the random-column control on 400 of 400, 15 of 15 planted corruptions rejected; for the two amendments, 18 of 18 checks and 23 of 23. It does not rerun the Savage search.</li>
+          <li>Clean reruns in fresh environments matched 10,000 of 10,000 cohort values and found 0 differences over 297,000 plus 4,208 amendment values; same code and seeds, so they show determinism only.</li>
+          <li>Two evaluation runs stopped early, at 233 and 6 of 400 cells; their 239 finished cells equal the primary run.</li>
+          <li>Every number here is a labelled claim in claims.json.</li>
+        </ul>
+      </div>
+      <div class="span-6 start-7 stack">
+        <!--figure:matrix-->
+        <div class="note"><h3>Unrun Savage checks and arms</h3>
+        <p>Split CP at alpha 0.2 end to end under the order statistic, the random-column excess under the order-statistic rescore, a check of the 0.65-point clean gap between the two row sets, a test-row corruption arm, a calibration-source ablation, an MCAR to MNAR dose-response, a budget curve and the paper's other datasets (HMDA has 3.2 million rows).</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Compare the 400 seed records</h2>
+        <p>Each record downloads as JSON with the data hash and claim ids; tools/check_export.py checks it against the results.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#records">Compare seed records<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#main">Savage coverage study</a>
+          <p class="footer__lede">A held-out check of one conformal result in the Savage paper.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Paper</h3><ul><li><a href="#paper">Coverage test</a></li><li><a href="#method">Method</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Study</h3><ul><li><a href="#control">Control</a></li><li><a href="#study">Results</a></li><li><a href="#settings">Settings</a></li><li><a href="#checks">Checks</a></li><li><a href="#limits">Limits</a></li></ul></div>
+        <div class="span-4 footer__col"><h3>Records</h3><ul><li><a href="#records">Seed records</a></li><li><a href="data.json">data.json</a></li><li><a href="https://github.com/Harsh23Kashyap/heldout-coverage-study">Code and saved evidence</a></li><li><a href="https://github.com/Harsh23Kashyap/heldout-coverage-study/archive/refs/heads/main.zip">Download source</a></li><li><a href="assets/LICENSE">Motion asset license</a></li><li><a href="fonts/LICENSE">Font licenses</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <p>Study and website by Harsh Kashyap.</p>
+        <p>An independent study of "Stress-Testing ML Pipelines with Adversarial Data Corruption" (Savage, arXiv 2506.01230); not affiliated with or endorsed by its authors.</p>
+        <p>Code: Savage (MIT, unchanged); CP-MDA-Nested after Zaffran et al. (MIT). Page: tasteskill (MIT), Instrument fonts (SIL OFL 1.1), unslop by Damir Sokolovsky (CC BY 4.0).</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/src/main.ts"></script>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+</body>
+</html>

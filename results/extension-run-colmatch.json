@@ -1,0 +1,122 @@
+{
+ "ran": true,
+ "amendment": "AMENDMENT-3.md",
+ "seal": "results/freeze-amendment-3.json (sealed 2026-12-14T02:29:33+0530; results/freeze.json also checked)",
+ "command": "cd ../../toolkit && PRT_HEAVY_GB=2 python3 -m prt heavy -- ./environment/.venv/bin/python ./src/run_colmatch.py ./results/eval-run1c ./results/colmatch-run1 --workers 6",
+ "analysis_command": "./environment/.venv/bin/python ./src/analyze_colmatch.py ./results/eval-run1c ./results/colmatch-run1 ./results/colmatch-run1-summary.json",
+ "started": "2026-12-14T02:29:40+0530",
+ "finished": "2026-12-14T02:53:25+0530",
+ "exit_code": 0,
+ "cells": 400,
+ "cells_ok": 400,
+ "failed_cells": [],
+ "reproduction_checks": {
+  "clean_search_equal": "400 of 400",
+  "clean_holdout_equal": "400 of 400",
+  "savage_search_equal": "400 of 400",
+  "savage_holdout_equal": "400 of 400",
+  "missing_rows_equal": "400 of 400"
+ },
+ "primary": {
+  "group": "split_cp|0.05",
+  "n_seeds": 100,
+  "residual_numpy_seed_interval": {
+   "mean": 0.5856,
+   "lo": 0.1532,
+   "hi": 1.036
+  },
+  "residual_numpy_crossed_interval": {
+   "mean": 0.5856,
+   "lo": -0.0174,
+   "hi": 1.2235
+  },
+  "reading_numpy": "not separable from 0: the column-matched random control reaches Savage's held-out drop at this scale",
+  "residual_orderstat_rescore_seed_interval": {
+   "mean": 0.5135,
+   "lo": 0.0901,
+   "hi": 0.955
+  },
+  "residual_orderstat_rescore_crossed_interval": {
+   "mean": 0.5135,
+   "lo": -0.0632,
+   "hi": 1.1297
+  },
+  "reading_orderstat_rescore": "not separable from 0: the column-matched random control reaches Savage's held-out drop at this scale",
+  "colmatch_control_drop_hold": {
+   "mean": 1.9459,
+   "lo": 1.5766,
+   "hi": 2.3153
+  },
+  "colmatch_control_drop_in": {
+   "mean": 3.1636,
+   "lo": 2.8,
+   "hi": 3.5455
+  },
+  "uniform_minus_colmatched_control_drop_hold": {
+   "mean": -0.0991,
+   "lo": -0.4414,
+   "hi": 0.2523
+  },
+  "flag_vs_holdout_drop_spearman": {
+   "rho": 0.0938,
+   "lo": -0.0894,
+   "hi": 0.2684,
+   "finite_resamples": 10000
+  },
+  "flag_seeds": 99
+ },
+ "secondary_groups_exploratory": {
+  "cp_mda_nested|0.05": {
+   "residual_numpy_seed_interval": {
+    "mean": 0.5586,
+    "lo": 0.045,
+    "hi": 1.0721
+   },
+   "residual_numpy_crossed_interval": {
+    "mean": 0.5586,
+    "lo": -0.2342,
+    "hi": 1.3514
+   }
+  },
+  "cp_mda_nested|0.2": {
+   "residual_numpy_seed_interval": {
+    "mean": 1.5495,
+    "lo": 0.7838,
+    "hi": 2.3423
+   },
+   "residual_numpy_crossed_interval": {
+    "mean": 1.5495,
+    "lo": 0.2189,
+    "hi": 2.866
+   }
+  },
+  "split_cp|0.2": {
+   "residual_numpy_seed_interval": {
+    "mean": 1.3243,
+    "lo": 0.6847,
+    "hi": 1.982
+   },
+   "residual_numpy_crossed_interval": {
+    "mean": 1.3243,
+    "lo": 0.4062,
+    "hi": 2.3196
+   }
+  }
+ },
+ "outputs": [
+  "results/colmatch-run1/progress.jsonl",
+  "results/colmatch-run1/summary.json",
+  "results/colmatch-run1/cells",
+  "results/colmatch-run1/receipts",
+  "results/colmatch-run1.log",
+  "results/colmatch-run1.started",
+  "results/colmatch-run1.finished",
+  "results/colmatch-run1-summary.json",
+  "results/colmatch-run1-analyze.log"
+ ],
+ "receipts": 400,
+ "not_yet": [
+  "second implementation with planted corruptions",
+  "clean rerun in a fresh venv"
+ ]
+}

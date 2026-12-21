@@ -1,0 +1,63 @@
+{
+  "paper": {
+    "title": "Stress-Testing ML Pipelines with Adversarial Data Corruption",
+    "version": "arXiv 2506.01230v1 (2 Jun 2025); published as PVLDB 18(11):4668-4681, DOI 10.14778/3749646.3749721",
+    "url": "https://arxiv.org/abs/2506.01230",
+    "pdf_sha256": "67ac07f46b242f94d1882273f867d956c0e8c855c1b0fe8c5bb72352166651f1"
+  },
+  "pages_total": 15,
+  "pages_read": 15,
+  "figures_total": 12,
+  "figures_inspected": [
+    "Figure 1 (p1, missingness predictability over 398 census tables), viewed as image",
+    "Figure 2 (p2, Savage overview), viewed as image",
+    "Figure 3 (p4, MNAR dependency graph for missing labels), viewed as image",
+    "Figure 4 (p4, label error plus selection bias graph), viewed as image",
+    "Figure 5 (p6, beam search example), viewed as image",
+    "Figure 6 (p9, AUC of logistic regression under MVs, four datasets), viewed as image at 110 dpi",
+    "Figure 7 (p9, selection bias and label errors), viewed as image at 110 dpi",
+    "Figure 8 (p10, AUC by downstream model under MVs), viewed as image at 110 dpi",
+    "Figure 9 (p12, TPE vs random parameter search), viewed as image at 110 dpi",
+    "Figure 10 (p13, Savage vs SubPop), viewed as image at 110 dpi",
+    "Figure 11 (p13, runtime vs dataset size), viewed as image at 110 dpi",
+    "Figure 12 (p14, sample vs full HMDA AUC), viewed as image at 110 dpi"
+  ],
+  "tables_inspected": ["Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "Table 6", "Table 7", "Table 8", "Table 9", "Table 10", "Table 11", "Table 12"],
+  "other_versions_checked": [
+    {"version": "PVLDB camera-ready, 14 pages", "url": "https://www.vldb.org/pvldb/vol18/p4668-zhu.pdf", "sha256": "9268d1a4264884f50f90849e6a7e65debf71eea77795f04bfa4213b242e46326", "check": "text compared by script against arXiv v1; Tables 7 and 8 identical; the key takeaway sentence for conformal prediction identical; the prose paragraph on heuristic pruning (68.5 percent runtime cut, factor of about 3.17) not found in the PVLDB text while Table 10 remains"},
+    {"version": "techreport/techreport.pdf on the repository's albert branch (commit 07355aab)", "sha256": "df3c7f1a254eefdde522999ccc31271a40addf155c23705de3fd6ec1abdb3c81", "check": "15 pages; text identical to arXiv v1 except the arXiv stamp and reference 55"}
+  ],
+  "code": {
+    "repo": "https://github.com/lodino/savage",
+    "commit": "1f787dd5ed47d37900606811378bf979c77c91da",
+    "license": "MIT (Copyright (c) 2025 Jiongli Zhu)",
+    "files_read": [
+      {"path": "savage.py", "lines": 235},
+      {"path": "err_injection.py", "lines": 208},
+      {"path": "pipelines.py", "lines": 213},
+      {"path": "savage-example.ipynb (all cells and saved outputs)", "lines": 83},
+      {"path": "load_dataset.py (lines 1-8, 51-81, 1001-1019, 1206-1254: imports, Adult processing, Adult loader, dispatcher)", "lines": 107},
+      {"path": "README.md", "lines": 13},
+      {"path": "LICENSE", "lines": 21},
+      {"path": "https://github.com/mzaffran/ConformalPredictionMissingValues@e1ff0c83 prediction.py lines 316-575 (base models, split CP calibration, CP-MDA masking calibration)", "lines": 260},
+      {"path": "https://github.com/mzaffran/ConformalPredictionMissingValues@e1ff0c83 imputation.py", "lines": 61},
+      {"path": "https://github.com/mzaffran/ConformalPredictionMissingValues@e1ff0c83 README.md and LICENSE (MIT, Copyright (c) 2023 Margaux Zaffran)", "lines": 23}
+    ]
+  },
+  "excluded": [
+    {"path": "diffprep/ (18 Python files, 3125 lines)", "reason": "DiffPrep cleaning pipeline; not on the conformal prediction path or the replayed notebook pipeline (IterativeImputer plus random forest)"},
+    {"path": "boostclean.py (153 lines)", "reason": "BoostClean pipeline; not on the reproduced path"},
+    {"path": "load_dataset.py remaining lines (about 1165)", "reason": "loaders for datasets other than Adult"},
+    {"path": "data/*.csv", "reason": "data files; hashes recorded, contents not read as code"},
+    {"path": "ConformalPredictionMissingValues prediction.py lines 1-315 and 576-1185", "reason": "quantile neural network, Gaussian oracle and experiment drivers for the reference paper's own synthetic studies; to be read in the design stage only if the rebuild uses them"},
+    {"path": "ConformalPredictionMissingValues generation.py, files.py, utils.py, datasets.py and notebooks", "reason": "data generation and plotting harness of the reference paper, not needed to recompute split CP or CP-MDA-Nested intervals"}
+  ],
+  "open_questions": [
+    "Tables 7 and 8: the paper does not state the base regressor, the train, calibration and test split sizes, or whether calibration points come from the corrupted training data; the repository has no conformal code to settle this.",
+    "Tables 7 and 8: the paper says only that the test data are not attacked by default; it does not say whether the test set has missing values for CP-MDA-Nested.",
+    "Tables 7 and 8: the target column and the worst-case pattern found by the beam search are not reported; only the missing rate (22.7 plus or minus 6.1 percent of rows at alpha 0.05) is.",
+    "The Diabetes regression data (442 rows, 10 columns, target 'Severity') match scikit-learn's bundled diabetes set in shape; the paper does not name the source.",
+    "pipelines.py pipeline_impute uses names X_tr_s and X_te_s that are never assigned, so the four imputer pipelines raise NameError as released on both branches; the notebook replay defines its own pipeline and does not touch this path.",
+    "The beam width (top 3) and the TPE trial count (20) are fixed inside savage.py; the paper does not give the values used for each experiment."
+  ]
+}

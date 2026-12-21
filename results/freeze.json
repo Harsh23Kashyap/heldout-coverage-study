@@ -1,0 +1,16 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-09T01:26:41+0530",
+ "files": {
+  "PROTOCOL.md": "e01c002240022d99e0cf343071f1083ecfc2cae25e738b49134dc5b849fcf4de",
+  "environment/pyproject.toml": "985a58c042491855b9d670cba778318c1b277b539d0000a4b532806e016e5162",
+  "environment/uv.lock": "b75e92666751812a76cecaf77d096c42febf911dfa945fc9f45cd28eeba16ce6",
+  "src/analyze.py": "209185b1e62f956913709e0b359d932d66c8ece8fc412a09c9dda3c358c085ac",
+  "src/cpstress.py": "f12af62ca35872108fbdbc73e0f6c64a9b5319ad313b9a8e04f273330adf1331",
+  "src/run_cohort.py": "bccfa3f805b9f01ebbf9c4bc7d61a56d9348ab5f2d76e701ecceda8037d48ffb",
+  "src/third_party/savage/err_injection.py": "2799234836c457180516cfd8a8f523cc920e1faa45749caa72cfaca71681b700",
+  "src/third_party/savage/savage.py": "82fc4d2265d702153999fe3c2b200220f9ec69766df7f4eabd3733ba201e80d6",
+  "src/worker.py": "cd35b884e5edc85039293fd8e05c5cd72c1162584ad318fc4a8ca80c7ce51b27",
+  "tests/test_study.py": "f0f4f45a9c45177dd06e09d0e64634386150c198cac62694d6df3acfec0aa114"
+ }
+}

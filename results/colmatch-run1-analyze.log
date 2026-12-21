@@ -1,0 +1,11 @@
+reproduction checks: {'clean_search_equal': '400/400', 'clean_holdout_equal': '400/400', 'savage_search_equal': '400/400', 'savage_holdout_equal': '400/400', 'missing_rows_equal': '400/400'}
+cp_mda_nested|0.05 numpy: residual 0.56 seed [0.05, 1.07] crossed [-0.23, 1.35] | savage hold 2.71 | colmatch hold 2.15 | not separable from 0: the column-matched random control reaches Savage's held-out drop at this scale
+cp_mda_nested|0.05 flag vs held-out drop rho -0.045 [-0.24677672756441654, 0.1586169850874252] over 96 seeds
+cp_mda_nested|0.2 numpy: residual 1.55 seed [0.78, 2.34] crossed [0.22, 2.87] | savage hold 5.02 | colmatch hold 3.47 | above 0: held-out, column-matched support for the Section 5.3.2 takeaway
+cp_mda_nested|0.2 flag vs held-out drop rho -0.002 [-0.2003255617529505, 0.19606608565108632] over 99 seeds
+split_cp|0.05 numpy: residual 0.59 seed [0.15, 1.04] crossed [-0.02, 1.22] | savage hold 2.53 | colmatch hold 1.95 | not separable from 0: the column-matched random control reaches Savage's held-out drop at this scale
+split_cp|0.05 orderstat_rescore: residual 0.51 seed [0.09, 0.95] crossed [-0.06, 1.13] | savage hold 2.58 | colmatch hold 2.06 | not separable from 0: the column-matched random control reaches Savage's held-out drop at this scale
+split_cp|0.05 flag vs held-out drop rho 0.094 [-0.0894176029189909, 0.2684415018197063] over 99 seeds
+split_cp|0.2 numpy: residual 1.32 seed [0.68, 1.98] crossed [0.41, 2.32] | savage hold 4.50 | colmatch hold 3.17 | above 0: held-out, column-matched support for the Section 5.3.2 takeaway
+split_cp|0.2 orderstat_rescore: residual 1.33 seed [0.71, 1.98] crossed [0.41, 2.33] | savage hold 4.57 | colmatch hold 3.23 | above 0: held-out, column-matched support for the Section 5.3.2 takeaway
+split_cp|0.2 flag vs held-out drop rho 0.083 [-0.10157107087450916, 0.2590341941009624] over 98 seeds

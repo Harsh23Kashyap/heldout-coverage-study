@@ -1,0 +1,22 @@
+{
+ "primary": "eval-run1c",
+ "ignored_fields": [
+  "seconds"
+ ],
+ "runs": {
+  "eval-run1": {
+   "cells_in_stopped_run": 233,
+   "compared": 233,
+   "absent_from_primary": [],
+   "differences": [],
+   "matched": true
+  },
+  "eval-run1b": {
+   "cells_in_stopped_run": 6,
+   "compared": 6,
+   "absent_from_primary": [],
+   "differences": [],
+   "matched": true
+  }
+ }
+}

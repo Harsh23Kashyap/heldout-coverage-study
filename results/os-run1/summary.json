@@ -1,0 +1,8 @@
+{
+ "cohort": "order statistic, seeds 200 to 299",
+ "alphas": [
+  0.05
+ ],
+ "cells": 100,
+ "failed": []
+}

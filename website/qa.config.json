@@ -1,0 +1,150 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "savage-coverage-prefs"
+ ],
+ "colorSchemes": [
+  "light",
+  "dark"
+ ],
+ "expand": [
+  "details"
+ ],
+ "minTabStops": 8,
+ "tabStops": 40,
+ "steps": [
+  {
+   "name": "switch method to CP-MDA-Nested",
+   "actions": [
+    {
+     "click": "label.seg__opt:has(input[value=cp_mda_nested])"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      ".rec__main h3",
+      "CP-MDA-Nested"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "switch alpha to 0.2",
+   "actions": [
+    {
+     "click": "label.seg__opt:has(input[value='0.2'])"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      ".rec__main h3",
+      "alpha 0.2"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "choose seed 150",
+   "actions": [
+    {
+     "select": [
+      "#seed",
+      "150"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      ".rec__main h3",
+      "seed 150"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "next seed",
+   "actions": [
+    {
+     "click": "[data-step='1']"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      ".rec__main h3",
+      "seed 151"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "previous seed",
+   "actions": [
+    {
+     "click": "[data-step='-1']"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      ".rec__main h3",
+      "seed 150"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "first seed disables previous",
+   "actions": [
+    {
+     "select": [
+      "#seed",
+      "100"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": [
+      "[data-step='-1']:disabled",
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "play": "#play",
+  "reducedExpect": [
+   {
+    "visible": "#method h3"
+   }
+  ],
+  "pausedExpect": [
+   {
+    "text": [
+     "#play",
+     "Play 10 seeds"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "before": [
+   {
+    "select": [
+     "#seed",
+     "102"
+    ]
+   }
+  ],
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ }
+}

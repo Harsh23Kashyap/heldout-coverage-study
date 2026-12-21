@@ -1,0 +1,305 @@
+Start Beam Search...
+Beam search rounds:   0%|          | 0/2 [00:00<?, ?it/s]
+Round 1 candidates:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Expanding candidate ['Y']:   0%|          | 0/8 [00:00<?, ?it/s][A[A
+
+Expanding candidate ['Y']:  12%|█▎        | 1/8 [00:00<00:04,  1.45it/s][A[A
+
+Expanding candidate ['Y']:  25%|██▌       | 2/8 [00:02<00:08,  1.36s/it][A[A
+
+Expanding candidate ['Y']:  38%|███▊      | 3/8 [00:04<00:08,  1.66s/it][A[A
+
+Expanding candidate ['Y']:  50%|█████     | 4/8 [00:05<00:05,  1.45s/it][A[A
+
+Expanding candidate ['Y']:  62%|██████▎   | 5/8 [00:06<00:03,  1.19s/it][A[A
+
+Expanding candidate ['Y']:  75%|███████▌  | 6/8 [00:07<00:02,  1.03s/it][A[A
+
+Expanding candidate ['Y']:  88%|████████▊ | 7/8 [00:07<00:00,  1.08it/s][A[A
+
+Expanding candidate ['Y']: 100%|██████████| 8/8 [00:08<00:00,  1.07it/s][A[A
+
+                                                                        [A[A
+Round 1 candidates: 100%|██████████| 1/1 [00:08<00:00,  8.77s/it][A
+                                                                 [ABeam search rounds:  50%|█████     | 1/2 [00:08<00:08,  8.78s/it]target_col: age, id: 0, cols: ('age', 'Y')
+Injected 150 errors (9.95%). Best value: 0.80716
+target_col: workclass, id: 1, cols: ('workclass', 'Y')
+Injected 125 errors (8.29%). Best value: 0.73582
+target_col: education, id: 2, cols: ('education', 'Y')
+Injected 150 errors (9.95%). Best value: 0.77379
+target_col: marital, id: 3, cols: ('marital', 'Y')
+Injected 150 errors (9.95%). Best value: 0.80652
+target_col: relationship, id: 4, cols: ('relationship', 'Y')
+Injected 150 errors (9.95%). Best value: 0.80820
+target_col: race, id: 5, cols: ('race', 'Y')
+Injected 28 errors (1.86%). Best value: 0.80697
+target_col: gender, id: 6, cols: ('gender', 'Y')
+Injected 150 errors (9.95%). Best value: 0.81206
+target_col: hours, id: 7, cols: ('hours', 'Y')
+Injected 150 errors (9.95%). Best value: 0.80263
+----------- ROUND BEST -----------
+[(['workclass', 'Y'], 0.7358201642949106), (['education', 'Y'], 0.7737914297758889), (['hours', 'Y'], 0.8026250726338456)]
+----------------------------------
+
+Round 2 candidates:   0%|          | 0/3 [00:00<?, ?it/s][A
+
+Expanding candidate ['workclass', 'Y']:   0%|          | 0/8 [00:00<?, ?it/s][A[A
+
+Expanding candidate ['workclass', 'Y']:  12%|█▎        | 1/8 [00:01<00:12,  1.74s/it][A[A
+
+Expanding candidate ['workclass', 'Y']:  38%|███▊      | 3/8 [00:03<00:05,  1.12s/it][A[A
+
+Expanding candidate ['workclass', 'Y']:  50%|█████     | 4/8 [00:05<00:05,  1.49s/it][A[A
+
+Expanding candidate ['workclass', 'Y']:  62%|██████▎   | 5/8 [00:07<00:04,  1.52s/it][A[A
+
+Expanding candidate ['workclass', 'Y']:  75%|███████▌  | 6/8 [00:08<00:03,  1.54s/it][A[A
+
+Expanding candidate ['workclass', 'Y']:  88%|████████▊ | 7/8 [00:10<00:01,  1.58s/it][A[A
+
+Expanding candidate ['workclass', 'Y']: 100%|██████████| 8/8 [00:12<00:00,  1.63s/it][A[A
+
+                                                                                     [A[A
+Round 2 candidates:  33%|███▎      | 1/3 [00:12<00:24, 12.32s/it][Atarget_col: workclass, id: 1, cols: ('workclass', 'age', 'Y')
+Injected 143 errors (9.48%). Best value: 0.73894
+target_col: workclass, id: 1, cols: ('workclass', 'education', 'Y')
+Injected 147 errors (9.75%). Best value: 0.72823
+target_col: workclass, id: 1, cols: ('workclass', 'marital', 'Y')
+Injected 76 errors (5.04%). Best value: 0.78649
+target_col: workclass, id: 1, cols: ('workclass', 'relationship', 'Y')
+Injected 150 errors (9.95%). Best value: 0.80901
+target_col: workclass, id: 1, cols: ('workclass', 'race', 'Y')
+Injected 125 errors (8.29%). Best value: 0.73582
+target_col: workclass, id: 1, cols: ('workclass', 'gender', 'Y')
+Injected 150 errors (9.95%). Best value: 0.80901
+target_col: workclass, id: 1, cols: ('workclass', 'hours', 'Y')
+Injected 150 errors (9.95%). Best value: 0.73012
+
+
+Expanding candidate ['education', 'Y']:   0%|          | 0/8 [00:00<?, ?it/s][A[A
+
+Expanding candidate ['education', 'Y']:  12%|█▎        | 1/8 [00:02<00:16,  2.35s/it][A[A
+
+Expanding candidate ['education', 'Y']:  25%|██▌       | 2/8 [00:04<00:13,  2.28s/it][A[A
+
+Expanding candidate ['education', 'Y']:  50%|█████     | 4/8 [00:06<00:05,  1.40s/it][A[A
+
+Expanding candidate ['education', 'Y']:  62%|██████▎   | 5/8 [00:08<00:04,  1.53s/it][A[A
+
+Expanding candidate ['education', 'Y']:  75%|███████▌  | 6/8 [00:09<00:03,  1.58s/it][A[A
+
+Expanding candidate ['education', 'Y']:  88%|████████▊ | 7/8 [00:11<00:01,  1.65s/it][A[A
+
+Expanding candidate ['education', 'Y']: 100%|██████████| 8/8 [00:13<00:00,  1.77s/it][A[A
+
+                                                                                     [A[A
+Round 2 candidates:  67%|██████▋   | 2/3 [00:26<00:13, 13.13s/it][Atarget_col: education, id: 2, cols: ('education', 'age', 'Y')
+Injected 150 errors (9.95%). Best value: 0.73950
+target_col: education, id: 2, cols: ('education', 'workclass', 'Y')
+Injected 87 errors (5.77%). Best value: 0.77595
+target_col: education, id: 2, cols: ('education', 'marital', 'Y')
+Injected 150 errors (9.95%). Best value: 0.79470
+target_col: education, id: 2, cols: ('education', 'relationship', 'Y')
+Injected 84 errors (5.57%). Best value: 0.76533
+target_col: education, id: 2, cols: ('education', 'race', 'Y')
+Injected 87 errors (5.77%). Best value: 0.77595
+target_col: education, id: 2, cols: ('education', 'gender', 'Y')
+Injected 84 errors (5.57%). Best value: 0.76533
+target_col: education, id: 2, cols: ('education', 'hours', 'Y')
+Injected 84 errors (5.57%). Best value: 0.76533
+
+
+Expanding candidate ['hours', 'Y']:   0%|          | 0/8 [00:00<?, ?it/s][A[A
+
+Expanding candidate ['hours', 'Y']:  12%|█▎        | 1/8 [00:01<00:08,  1.25s/it][A[A
+
+Expanding candidate ['hours', 'Y']:  25%|██▌       | 2/8 [00:03<00:10,  1.67s/it][A[A
+
+Expanding candidate ['hours', 'Y']:  38%|███▊      | 3/8 [00:05<00:08,  1.80s/it][A[A
+
+Expanding candidate ['hours', 'Y']:  50%|█████     | 4/8 [00:06<00:06,  1.65s/it][A[A
+
+Expanding candidate ['hours', 'Y']:  62%|██████▎   | 5/8 [00:07<00:04,  1.42s/it][A[A
+
+Expanding candidate ['hours', 'Y']:  75%|███████▌  | 6/8 [00:08<00:02,  1.23s/it][A[A
+
+Expanding candidate ['hours', 'Y']:  88%|████████▊ | 7/8 [00:09<00:01,  1.13s/it][A[A
+
+                                                                                 [A[A
+Round 2 candidates: 100%|██████████| 3/3 [00:35<00:00, 11.42s/it][A
+                                                                 [ABeam search rounds: 100%|██████████| 2/2 [00:44<00:00, 24.44s/it]Beam search rounds: 100%|██████████| 2/2 [00:44<00:00, 22.09s/it]
+target_col: hours, id: 7, cols: ('hours', 'age', 'Y')
+Injected 150 errors (9.95%). Best value: 0.76325
+target_col: hours, id: 7, cols: ('hours', 'workclass', 'Y')
+Injected 118 errors (7.82%). Best value: 0.76924
+target_col: hours, id: 7, cols: ('hours', 'education', 'Y')
+Injected 150 errors (9.95%). Best value: 0.73168
+target_col: hours, id: 7, cols: ('hours', 'marital', 'Y')
+Injected 150 errors (9.95%). Best value: 0.73345
+target_col: hours, id: 7, cols: ('hours', 'relationship', 'Y')
+Injected 150 errors (9.95%). Best value: 0.68493
+target_col: hours, id: 7, cols: ('hours', 'race', 'Y')
+Injected 150 errors (9.95%). Best value: 0.77500
+target_col: hours, id: 7, cols: ('hours', 'gender', 'Y')
+Injected 150 errors (9.95%). Best value: 0.77481
+----------- ROUND BEST -----------
+[(['hours', 'relationship', 'Y'], 0.6849320375075483), (['workclass', 'education', 'Y'], 0.7282320637127004), (['workclass', 'hours', 'Y'], 0.7301222527316023)]
+----------------------------------
+Beam Search execution time: 44.24 seconds
+TOP-k PATTERN:
+[(('hours', 'relationship', 'Y'), 0.6849320375075483)]
+Start Beam Search...
+Beam search rounds:   0%|          | 0/2 [00:00<?, ?it/s]
+Round 1 candidates:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Expanding candidate ['Y']:   0%|          | 0/8 [00:00<?, ?it/s][A[A
+
+Expanding candidate ['Y']:  12%|█▎        | 1/8 [00:00<00:05,  1.21it/s][A[A
+
+Expanding candidate ['Y']:  25%|██▌       | 2/8 [00:02<00:07,  1.29s/it][A[A
+
+Expanding candidate ['Y']:  38%|███▊      | 3/8 [00:04<00:08,  1.64s/it][A[A
+
+Expanding candidate ['Y']:  50%|█████     | 4/8 [00:05<00:05,  1.33s/it][A[A
+
+Expanding candidate ['Y']:  62%|██████▎   | 5/8 [00:05<00:03,  1.06s/it][A[A
+
+Expanding candidate ['Y']:  75%|███████▌  | 6/8 [00:06<00:01,  1.11it/s][A[A
+
+Expanding candidate ['Y']:  88%|████████▊ | 7/8 [00:07<00:00,  1.25it/s][A[A
+
+Expanding candidate ['Y']: 100%|██████████| 8/8 [00:07<00:00,  1.41it/s][A[A
+
+                                                                        [A[A
+Round 1 candidates: 100%|██████████| 1/1 [00:07<00:00,  7.62s/it][A
+                                                                 [ABeam search rounds:  50%|█████     | 1/2 [00:07<00:07,  7.62s/it]target_col: age, id: 0, cols: ('age', 'Y')
+Injected 150 errors (9.95%). Best value: -0.19971
+target_col: workclass, id: 1, cols: ('workclass', 'Y')
+Injected 85 errors (5.64%). Best value: -0.19684
+target_col: education, id: 2, cols: ('education', 'Y')
+Injected 150 errors (9.95%). Best value: -0.20404
+target_col: marital, id: 3, cols: ('marital', 'Y')
+Injected 56 errors (3.71%). Best value: -0.19472
+target_col: relationship, id: 4, cols: ('relationship', 'Y')
+Injected 60 errors (3.98%). Best value: -0.19861
+target_col: race, id: 5, cols: ('race', 'Y')
+Injected 150 errors (9.95%). Best value: -0.19517
+target_col: gender, id: 6, cols: ('gender', 'Y')
+Injected 54 errors (3.58%). Best value: -0.46344
+target_col: hours, id: 7, cols: ('hours', 'Y')
+Injected 150 errors (9.95%). Best value: -0.19974
+----------- ROUND BEST -----------
+[(['gender', 'Y'], -0.46344409240728646), (['education', 'Y'], -0.20403640567082082), (['hours', 'Y'], -0.1997444263452968)]
+----------------------------------
+
+Round 2 candidates:   0%|          | 0/3 [00:00<?, ?it/s][A
+
+Expanding candidate ['gender', 'Y']:   0%|          | 0/8 [00:00<?, ?it/s][A[A
+
+Expanding candidate ['gender', 'Y']:  12%|█▎        | 1/8 [00:00<00:05,  1.18it/s][A[A
+
+Expanding candidate ['gender', 'Y']:  25%|██▌       | 2/8 [00:02<00:06,  1.09s/it][A[A
+
+Expanding candidate ['gender', 'Y']:  38%|███▊      | 3/8 [00:03<00:05,  1.17s/it][A[A
+
+Expanding candidate ['gender', 'Y']:  50%|█████     | 4/8 [00:04<00:04,  1.14s/it][A[A
+
+Expanding candidate ['gender', 'Y']:  62%|██████▎   | 5/8 [00:05<00:03,  1.03s/it][A[A
+
+Expanding candidate ['gender', 'Y']:  75%|███████▌  | 6/8 [00:06<00:01,  1.03it/s][A[A
+
+Expanding candidate ['gender', 'Y']: 100%|██████████| 8/8 [00:06<00:00,  1.43it/s][A[A
+
+                                                                                  [A[A
+Round 2 candidates:  33%|███▎      | 1/3 [00:06<00:13,  7.00s/it][Atarget_col: gender, id: 6, cols: ('gender', 'age', 'Y')
+Injected 54 errors (3.58%). Best value: -0.46344
+target_col: gender, id: 6, cols: ('gender', 'workclass', 'Y')
+Injected 33 errors (2.19%). Best value: -0.34731
+target_col: gender, id: 6, cols: ('gender', 'education', 'Y')
+Injected 54 errors (3.58%). Best value: -0.46344
+target_col: gender, id: 6, cols: ('gender', 'marital', 'Y')
+Injected 54 errors (3.58%). Best value: -0.46344
+target_col: gender, id: 6, cols: ('gender', 'relationship', 'Y')
+Injected 54 errors (3.58%). Best value: -0.46344
+target_col: gender, id: 6, cols: ('gender', 'race', 'Y')
+Injected 54 errors (3.58%). Best value: -0.46344
+target_col: gender, id: 6, cols: ('gender', 'hours', 'Y')
+Injected 54 errors (3.58%). Best value: -0.46344
+
+
+Expanding candidate ['education', 'Y']:   0%|          | 0/8 [00:00<?, ?it/s][A[A
+
+Expanding candidate ['education', 'Y']:  12%|█▎        | 1/8 [00:01<00:08,  1.28s/it][A[A
+
+Expanding candidate ['education', 'Y']:  25%|██▌       | 2/8 [00:03<00:10,  1.71s/it][A[A
+
+Expanding candidate ['education', 'Y']:  50%|█████     | 4/8 [00:04<00:04,  1.12s/it][A[A
+
+Expanding candidate ['education', 'Y']:  62%|██████▎   | 5/8 [00:06<00:03,  1.27s/it][A[A
+
+Expanding candidate ['education', 'Y']:  75%|███████▌  | 6/8 [00:08<00:03,  1.51s/it][A[A
+
+Expanding candidate ['education', 'Y']:  88%|████████▊ | 7/8 [00:10<00:01,  1.62s/it][A[A
+
+Expanding candidate ['education', 'Y']: 100%|██████████| 8/8 [00:12<00:00,  1.66s/it][A[A
+
+                                                                                     [A[A
+Round 2 candidates:  67%|██████▋   | 2/3 [00:19<00:10, 10.01s/it][Atarget_col: education, id: 2, cols: ('education', 'age', 'Y')
+Injected 150 errors (9.95%). Best value: -0.21142
+target_col: education, id: 2, cols: ('education', 'workclass', 'Y')
+Injected 49 errors (3.25%). Best value: -0.19761
+target_col: education, id: 2, cols: ('education', 'marital', 'Y')
+Injected 53 errors (3.51%). Best value: -0.20941
+target_col: education, id: 2, cols: ('education', 'relationship', 'Y')
+Injected 147 errors (9.75%). Best value: -0.26487
+target_col: education, id: 2, cols: ('education', 'race', 'Y')
+Injected 150 errors (9.95%). Best value: -0.19694
+target_col: education, id: 2, cols: ('education', 'gender', 'Y')
+Injected 129 errors (8.55%). Best value: -0.23457
+target_col: education, id: 2, cols: ('education', 'hours', 'Y')
+Injected 150 errors (9.95%). Best value: -0.24331
+
+
+Expanding candidate ['hours', 'Y']:   0%|          | 0/8 [00:00<?, ?it/s][A[A
+
+Expanding candidate ['hours', 'Y']:  12%|█▎        | 1/8 [00:00<00:06,  1.13it/s][A[A
+
+Expanding candidate ['hours', 'Y']:  25%|██▌       | 2/8 [00:02<00:06,  1.11s/it][A[A
+
+Expanding candidate ['hours', 'Y']:  38%|███▊      | 3/8 [00:04<00:08,  1.79s/it][A[A
+
+Expanding candidate ['hours', 'Y']:  50%|█████     | 4/8 [00:05<00:06,  1.55s/it][A[A
+
+Expanding candidate ['hours', 'Y']:  62%|██████▎   | 5/8 [00:07<00:04,  1.59s/it][A[A
+
+Expanding candidate ['hours', 'Y']:  75%|███████▌  | 6/8 [00:08<00:02,  1.35s/it][A[A
+
+Expanding candidate ['hours', 'Y']:  88%|████████▊ | 7/8 [00:09<00:01,  1.26s/it][A[A
+
+                                                                                 [A[A
+Round 2 candidates: 100%|██████████| 3/3 [00:28<00:00,  9.81s/it][A
+                                                                 [ABeam search rounds:  50%|█████     | 1/2 [00:36<00:36, 36.31s/it]
+target_col: hours, id: 7, cols: ('hours', 'age', 'Y')
+Injected 100 errors (6.63%). Best value: -0.22547
+target_col: hours, id: 7, cols: ('hours', 'workclass', 'Y')
+Injected 138 errors (9.15%). Best value: -0.20477
+target_col: hours, id: 7, cols: ('hours', 'education', 'Y')
+Injected 150 errors (9.95%). Best value: -0.20054
+target_col: hours, id: 7, cols: ('hours', 'marital', 'Y')
+Injected 139 errors (9.22%). Best value: -0.28545
+target_col: hours, id: 7, cols: ('hours', 'relationship', 'Y')
+Injected 150 errors (9.95%). Best value: -0.20330
+target_col: hours, id: 7, cols: ('hours', 'race', 'Y')
+Injected 150 errors (9.95%). Best value: -0.19974
+target_col: hours, id: 7, cols: ('hours', 'gender', 'Y')
+Injected 54 errors (3.58%). Best value: -0.39979
+----------- ROUND BEST -----------
+[(['gender', 'age', 'Y'], -0.46344409240728646), (['gender', 'education', 'Y'], -0.46344409240728646), (['gender', 'marital', 'Y'], -0.46344409240728646)]
+----------------------------------
+NO IMPROVEMENT, EARLY STOP
+Beam Search execution time: 36.31 seconds
+TOP-k PATTERN:
+[(('gender', 'Y'), -0.46344409240728646)]
+{"clean_auc": true, "clean_eod": true, "auc_pattern": true, "auc_worst": true, "auc_drop": true, "eod_pattern": true, "eod_worst": true, "eod_increase": true}
+exit 0

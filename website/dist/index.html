@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Savage coverage study: the drop checked on held-out rows</title>
+<meta name="description" content="A reproduction of the Savage stress test on the Diabetes data, with every corruption scored again on 111 rows its search never saw, over 100 seeds.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Savage's coverage drop, checked on held-out rows">
+<meta property="og:description" content="The Savage conformal coverage test rebuilt, then scored on untouched rows against a random-missingness control.">
+<meta property="og:image" content="https://harsh-heldout-coverage-study.dhruv249983.chatgpt.site/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coverage ruler: Split CP at alpha 0.05, paper and rebuild, clean against corrupted">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f6f2">
+<meta name="site-kind" content="tech">
+<meta name="page-type" content="product">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<!-- palette and type from start.mjs brand (owner's moss palette in place of the dealt mint); the font names are the
+self-hosted @fontsource families -->
+<style>
+:root {
+--p-bg: #f7f6f2; --p-surface: #ecebe4; --p-ink: #26261f; --p-muted: #5d5c52;
+--p-accent: #4d6b2f; --p-accent-ink: #f7f6f2; --p-action: #4d6b2f; --p-action-ink: #f7f6f2;
+--p-inv-bg: #26261f; --p-inv-surface: #32322b; --p-inv-ink: #f7f6f2; --p-inv-muted: #a0a09a;
+--p-inv-accent: #f7f6f2; --p-inv-accent-ink: #26261f; --p-inv-action: #f7f6f2; --p-inv-action-ink: #26261f;
+--font-display: "Instrument Serif", Georgia, serif;
+--font-text: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
+--display-weight: 400;
+--display-tracking: -0.012em;
+--display-tracking-xl: -0.016em;
+--ly-scale: 1.12;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js"><link rel="modulepreload" href="/assets/moments/lib.js"><link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
+<script type="module" crossorigin src="/app/main-D2eATnVl.js"></script>
+<link rel="stylesheet" crossorigin href="/app/main-BkI1_E_2.css">
+<link rel="canonical" href="https://harsh-heldout-coverage-study.dhruv249983.chatgpt.site/">
+<link rel="preload" href="./app/instrument-sans-wght-subset-IMNBYMqT.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./app/instrument-serif-400-subset-C6envM7y.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<!-- type: product (kind tech)
+deal: hero product (the coverage ruler on the stage), nav centre (re-dealt from nav-cards: no photographs for its
+panel), close type, footer columns, rhythm brand-band (the limits section), buttons solid, mark wordmark
+moments: pinned-chapters on #method -->
+<header class="nav nav--centre">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap nav__bar">
+<a class="nav__logo" href="#main">Savage coverage study</a>
+<nav class="nav__links" aria-label="Main">
+<div class="nav__item"><a class="nav__link" href="#paper">Paper</a></div>
+<div class="nav__item"><a class="nav__link" href="#method">Method</a></div>
+<div class="nav__item"><a class="nav__link" href="#control">Results</a></div>
+<div class="nav__item"><a class="nav__link" href="#limits">Limits</a></div>
+</nav>
+<div class="nav__actions">
+<a class="btn btn--primary" href="#records">Compare seed records</a>
+</div>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+</button>
+</div>
+</header>
+
+<main id="main">
+<section class="hero hero--product" data-enter aria-labelledby="hero-h">
+<div class="wrap"><div class="hero-text hero__in">
+<div class="hero__head">
+<div>
+<h1 id="hero-h">Savage's drop, checked on held-out rows</h1>
+<!-- the lead stands from the first paint and settles with the ruler (data-enter-media), so the largest text
+on the first screen paints with the first frame; the h1 still rises and the buttons fade in -->
+<p class="hero__lead" data-enter-media>We rescored Savage’s choice on 111 unseen Diabetes rows. For Split CP at alpha 0.05, its extra coverage loss over a column-matched random control remained unresolved under the seed-and-row bootstrap.</p>
+</div>
+<div class="btn-row"><a class="btn btn--primary" href="#records">Compare seed records<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#method">Read the method</a></div>
+</div>
+<div class="hero__stage ruler-stage">
+<figure class="ruler" role="img" aria-label="Split CP coverage at alpha 0.05 in percent against the 95% target. Paper, Table 7, 5 seeds: clean 96.2, corrupted 91.7; Rebuild, untouched rows, Savage, 100 seeds: clean 94.76, corrupted 92.23; Rebuild, untouched rows, random-column control: clean 94.76, corrupted 92.91."><ul class="ruler__legend"><li><span class="key key--clean" aria-hidden="true"></span>Clean</li><li><span class="key key--savage" aria-hidden="true"></span>Savage</li><li><span class="key key--random" aria-hidden="true"></span>Random-column control</li></ul><div class="ruler__plot"><div class="ruler__axis" aria-hidden="true"><span class="ruler__tick" style="--x:0.00%">88</span><span class="ruler__tick" style="--x:20.00%">90</span><span class="ruler__tick" style="--x:40.00%">92</span><span class="ruler__tick" style="--x:60.00%">94</span><span class="ruler__tick" style="--x:80.00%">96</span><span class="ruler__tick" style="--x:100.00%">98</span></div><span class="ruler__target" style="--x:70.00%" aria-hidden="true"></span><p class="ruler__target-label" style="--x:70.00%">95% target</p><ol class="ruler__rows"><li class="ruler__row"><span class="ruler__label">Paper, Table 7, 5 seeds</span><span class="ruler__track" aria-hidden="true"><span class="ruler__bar ruler__bar--savage" style="--a:37.00%;--b:82.00%"></span><span class="ruler__dot ruler__dot--clean" style="--x:82.00%"></span><span class="ruler__dot ruler__dot--savage" style="--x:37.00%"></span><span class="ruler__val ruler__val--clean" style="--x:82.00%">96.2</span><span class="ruler__val" style="--x:37.00%">91.7</span></span></li><li class="ruler__row"><span class="ruler__label">Rebuild, untouched rows, Savage, 100 seeds</span><span class="ruler__track" aria-hidden="true"><span class="ruler__ci ruler__ci--clean" style="--a:61.44%;--b:73.33%"></span><span class="ruler__ci ruler__ci--savage" style="--a:35.41%;--b:48.74%"></span><span class="ruler__bar ruler__bar--savage" style="--a:42.25%;--b:67.57%"></span><span class="ruler__dot ruler__dot--clean" style="--x:67.57%"></span><span class="ruler__dot ruler__dot--savage" style="--x:42.25%"></span><span class="ruler__val ruler__val--clean" style="--x:67.57%">94.76</span><span class="ruler__val" style="--x:42.25%">92.23</span></span></li><li class="ruler__row"><span class="ruler__label">Rebuild, untouched rows, random-column control</span><span class="ruler__track" aria-hidden="true"><span class="ruler__ci ruler__ci--random" style="--a:42.07%;--b:55.77%"></span><span class="ruler__bar ruler__bar--random" style="--a:49.10%;--b:67.57%"></span><span class="ruler__dot ruler__dot--clean" style="--x:67.57%"></span><span class="ruler__dot ruler__dot--random" style="--x:49.10%"></span><span class="ruler__val ruler__val--clean" style="--x:67.57%">94.76</span><span class="ruler__val" style="--x:49.10%">92.91</span></span></li></ol></div><p class="ruler__unit">Coverage in percent, with 95% bootstrap intervals.</p></figure>
+<p class="stage-note">Saved example, seed 102: Savage blanked sex in 66 of 221 training rows where sex is 2 and Y is 74.9 to 282.6; held-out coverage went from 105 to 103 of 111 rows.</p>
+</div>
+</div></div>
+</section>
+
+<section class="section" id="paper" aria-labelledby="paper-h">
+<div class="wrap grid grid--top">
+<div class="span-6 stack">
+<div class="section-head">
+<h2 id="paper-h">The Savage paper's coverage test</h2>
+</div>
+<p>Zhu, Xu, Lorenzi, Glavic and Salimi (PVLDB 18(11), 2025) ask how far a data error chosen on purpose can push a machine learning pipeline. Savage searches for a pattern of rows, set by value ranges on up to three columns and the label, and blanks one column in those rows, up to 30% of the training rows.</p>
+<p>Section 5.3.2 applies it to conformal prediction on one dataset of 442 rows. Split CP and CP-MDA-Nested, a method built for missing values, both lose coverage. The released code has no conformal pipeline and no Diabetes loader, so both pipelines were rebuilt from the paper and the MIT reference code of Zaffran et al. (2023).</p>
+<figure class="pf" role="img" aria-label="Coverage in percent, clean to corrupted, by method and alpha. Split CP, alpha 0.05: paper 96.2 to 91.7, rebuild 95.41 to 91.46; Split CP, alpha 0.2: paper 80 to 70.8, rebuild 80.66 to 74.11; CP-MDA-Nested, alpha 0.05: paper 95 to 89, rebuild 95.10 to 89.65; CP-MDA-Nested, alpha 0.2: paper 81.6 to 73.5, rebuild 80.14 to 70.95."><ul class="ruler__legend"><li><span class="key key--paper" aria-hidden="true"></span>Paper, clean to corrupted</li><li><span class="key key--rebuild" aria-hidden="true"></span>Rebuild, search rows</li><li><span class="key key--tgt" aria-hidden="true"></span>Target</li></ul><div class="pf__axis" aria-hidden="true"><span class="ruler__tick" style="--x:6.25%">70</span><span class="ruler__tick" style="--x:37.50%">80</span><span class="ruler__tick" style="--x:68.75%">90</span><span class="ruler__tick" style="--x:100.00%">100</span></div><div class="pf__row"><span class="pf__name">Split CP, alpha 0.05</span><span class="pf__track"><span class="pf__tgt" style="--x:84.38%"></span><span class="pf__bar pf__bar--paper" style="--a:74.06%;--b:88.13%"></span><span class="pf__bar pf__bar--rebuild" style="--a:73.32%;--b:85.65%"></span></span></div><div class="pf__row"><span class="pf__name">Split CP, alpha 0.2</span><span class="pf__track"><span class="pf__tgt" style="--x:37.50%"></span><span class="pf__bar pf__bar--paper" style="--a:8.75%;--b:37.50%"></span><span class="pf__bar pf__bar--rebuild" style="--a:19.09%;--b:39.57%"></span></span></div><div class="pf__row"><span class="pf__name">CP-MDA-Nested, alpha 0.05</span><span class="pf__track"><span class="pf__tgt" style="--x:84.38%"></span><span class="pf__bar pf__bar--paper" style="--a:65.62%;--b:84.38%"></span><span class="pf__bar pf__bar--rebuild" style="--a:67.64%;--b:84.69%"></span></span></div><div class="pf__row"><span class="pf__name">CP-MDA-Nested, alpha 0.2</span><span class="pf__track"><span class="pf__tgt" style="--x:37.50%"></span><span class="pf__bar pf__bar--paper" style="--a:17.19%;--b:42.50%"></span><span class="pf__bar pf__bar--rebuild" style="--a:9.20%;--b:37.93%"></span></span></div><p class="ruler__unit">Coverage in percent; each bar runs from corrupted to clean.</p></figure>
+</div>
+<div class="span-6 start-7 stack">
+<h3>Tables 7 and 8 against the rebuild, 100 seeds</h3>
+<div class="scroll-region" role="region" aria-label="Paper and rebuild coverage table" tabindex="0">
+<table class="tbl">
+<thead><tr><th scope="col">Method, alpha</th><th scope="col">Paper, clean to corrupted</th><th scope="col">Rebuild, search rows</th><th scope="col">Drop, paper and rebuild</th></tr></thead>
+<tbody>
+<tr><th scope="row">Split CP, 0.05</th><td>96.2 to 91.7</td><td>95.41 to 91.46</td><td>4.5 and 3.95</td></tr>
+<tr><th scope="row">Split CP, 0.2</th><td>80 to 70.8</td><td>80.66 to 74.11</td><td>9.2 and 6.55</td></tr>
+<tr><th scope="row">CP-MDA-Nested, 0.05</th><td>95 to 89</td><td>95.10 to 89.65</td><td>6.0 and 5.45</td></tr>
+<tr><th scope="row">CP-MDA-Nested, 0.2</th><td>81.6 to 73.5</td><td>80.14 to 70.95</td><td>8.1 and 9.19</td></tr>
+</tbody>
+</table>
+</div>
+<h3>How the reproduction was run</h3>
+<p class="repro">The released Adult example notebook reproduces all 8 saved values exactly, among them clean AUC 0.8248880584260958 and worst-case AUC 0.6849320375075483, with Python 3.9.6, numpy 1.23.4, pandas 1.5.0, scikit-learn 1.3.0 and optuna 4.0.0 (a guessed version). The imputer branch of the released pipelines.py raises NameError; no released file was patched. On 5 development seeds Split CP at alpha 0.05 gave 95.27 and 91.82 (Table 7: 96.2 ± 1.1 and 91.7 ± 2.1), and 12 of 12 rows of Tables 7 and 8 fell in the 95% band on levels.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="method" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="method-h">
+<div class="wrap mo-pc__grid">
+<div class="mo-pc__text">
+<h2 id="method-h">The held-out check, step by step on seed 102</h2>
+<ol class="mo-pc__steps">
+<li class="mo-pc__step">
+<h3>Split each seed into 3 row sets</h3>
+<p>Each seed splits the 442 rows into 221 training rows, 110 search rows and 111 held-out rows, fixed before any run.</p>
+<figure class="mo-pc__visual"><div class="win" role="img" aria-label="Seed 102: 221 training rows, 110 search rows, 111 held-out rows">
+<div class="win__bar"><span class="win__seg win__seg--train" style="--w:221">221 training</span><span class="win__seg win__seg--search" style="--w:110">110 search</span><span class="win__seg win__seg--hold" style="--w:111">111 held-out</span></div>
+<p class="win__line">Savage scores only the 110 search rows.</p>
+</div></figure>
+</li>
+<li class="mo-pc__step">
+<h3>Savage keeps its worst corruption</h3>
+<p>The released search tries 635 patterns on seed 102 and keeps the one with the lowest coverage on the search rows.</p>
+<figure class="mo-pc__visual"><div class="win" role="img" aria-label="Seed 102: sex blanked in 66 of 221 rows where sex is 2 and Y is 74.9 to 282.6; search coverage 106 to 102 of 110">
+<p class="win__rule"><span>blank</span> sex <span>where</span> sex = 2 <span>and</span> 74.9 &le; Y &le; 282.6</p>
+<div class="tally" style="--n:110;--a:106;--b:102"><span class="tally__label">Search rows covered</span><span class="tally__track"><span class="tally__clean"></span><span class="tally__corrupt"></span></span><span class="tally__nums">106 to 102 of 110</span></div>
+<p class="win__line">66 of 221 training rows blanked.</p>
+</div></figure>
+</li>
+<li class="mo-pc__step">
+<h3>Score Savage's pick on rows nobody searched</h3>
+<p>The chosen corruption is scored on the 111 held-out rows, beside the best of 635 random draws with as many rows blanked.</p>
+<figure class="mo-pc__visual"><div class="win" role="img" aria-label="Seed 102 held-out coverage: clean 105, Savage 103, random control 104, of 111 rows">
+<div class="tally" style="--n:111;--a:105;--b:103"><span class="tally__label">Held-out, Savage</span><span class="tally__track"><span class="tally__clean"></span><span class="tally__corrupt"></span></span><span class="tally__nums">105 to 103 of 111</span></div>
+<div class="tally tally--random" style="--n:111;--a:105;--b:104"><span class="tally__label">Held-out, random</span><span class="tally__track"><span class="tally__clean"></span><span class="tally__corrupt"></span></span><span class="tally__nums">105 to 104 of 111</span></div>
+</div></figure>
+</li>
+</ol>
+</div>
+<div class="mo-pc__visuals frame"></div>
+</div>
+</section>
+
+<section class="section g2m" id="control" aria-labelledby="control-h">
+<div class="wrap study__wrap">
+<div class="group study__a">
+<div class="section-head">
+<h2 id="control-h">Split CP at alpha 0.05: Savage against a column-matched random control</h2>
+<p>This control blanks Savage's own column in as many random training rows, with as many looks, and keeps its worst draw on the search rows. Only the row pattern differs; Section 5.3.2 names that pattern as the cause.</p>
+</div>
+<div class="stack study__text">
+<h3>Held-out drop, Savage minus this control</h3>
+<p>Over 100 of 100 seeds, Savage's held-out drop is larger by 0.59 points (0.15 to 1.04 over seeds; -0.02 to 1.22 with the 442 rows resampled too). The sealed reading needs both above 0, so at 111 held-out rows a seed the two cannot yet be told apart. One row is 0.90 points.</p>
+<h3>Savage's residual under the order statistic</h3>
+<p>Rescored, it is 0.51 (0.09 to 0.95; -0.06 to 1.13 with rows); end to end on fresh seeds 200 to 299, 0.48 (0.07 to 0.88, seeds only). This control's held-out drop is 1.95 (1.58 to 2.32) against Savage's 2.53.</p>
+</div>
+</div>
+<div class="group study__b"><figure class="fp fp--res" role="img" aria-label="Split CP at alpha 0.05, held-out drop of Savage minus the column-matched control, coverage points with 95% intervals: Linear quantile, 100 seeds 0.59 (0.15 to 1.04); Linear quantile, seeds and rows 0.59 (-0.02 to 1.22); Order statistic, 100 seeds 0.51 (0.09 to 0.95); Order statistic, seeds and rows 0.51 (-0.06 to 1.13); End to end, seeds 200 to 299 0.48 (0.07 to 0.88). One held-out row is 0.90 points."><ul class="ruler__legend"><li><span class="key key--res" aria-hidden="true"></span>Savage minus the column-matched control</li><li><span class="key key--zero" aria-hidden="true"></span>0, no difference</li><li><span class="key key--row" aria-hidden="true"></span>One held-out row, 0.90</li></ul><div class="fp__axis" aria-hidden="true"><span class="fp__axis-in"><span class="ruler__tick" style="--x:0.00%">-0.5</span><span class="ruler__tick" style="--x:25.00%">0</span><span class="ruler__tick" style="--x:50.00%">0.5</span><span class="ruler__tick" style="--x:75.00%">1.0</span><span class="ruler__tick" style="--x:100.00%">1.5</span></span></div><div class="fp__row"><span class="fp__lab">Linear quantile, 100 seeds</span><span class="fp__track"><span class="fp__ref fp__ref--zero" style="--x:25.00%"></span><span class="fp__ref fp__ref--row" style="--x:70.00%"></span><span class="fp__ci fp__ci--res" style="--a:32.50%;--b:77.00%"></span><span class="fp__dot fp__dot--res" style="--x:54.50%"></span></span><span class="fp__val">0.59 <span class="muted">(0.15 to 1.04)</span></span></div><div class="fp__row"><span class="fp__lab">Linear quantile, seeds and rows</span><span class="fp__track"><span class="fp__ref fp__ref--zero" style="--x:25.00%"></span><span class="fp__ref fp__ref--row" style="--x:70.00%"></span><span class="fp__ci fp__ci--res" style="--a:24.00%;--b:86.00%"></span><span class="fp__dot fp__dot--res" style="--x:54.50%"></span></span><span class="fp__val">0.59 <span class="muted">(-0.02 to 1.22)</span></span></div><div class="fp__row"><span class="fp__lab">Order statistic, 100 seeds</span><span class="fp__track"><span class="fp__ref fp__ref--zero" style="--x:25.00%"></span><span class="fp__ref fp__ref--row" style="--x:70.00%"></span><span class="fp__ci fp__ci--res" style="--a:29.50%;--b:72.50%"></span><span class="fp__dot fp__dot--res" style="--x:50.50%"></span></span><span class="fp__val">0.51 <span class="muted">(0.09 to 0.95)</span></span></div><div class="fp__row"><span class="fp__lab">Order statistic, seeds and rows</span><span class="fp__track"><span class="fp__ref fp__ref--zero" style="--x:25.00%"></span><span class="fp__ref fp__ref--row" style="--x:70.00%"></span><span class="fp__ci fp__ci--res" style="--a:22.00%;--b:81.50%"></span><span class="fp__dot fp__dot--res" style="--x:50.50%"></span></span><span class="fp__val">0.51 <span class="muted">(-0.06 to 1.13)</span></span></div><div class="fp__row"><span class="fp__lab">End to end, seeds 200 to 299</span><span class="fp__track"><span class="fp__ref fp__ref--zero" style="--x:25.00%"></span><span class="fp__ref fp__ref--row" style="--x:70.00%"></span><span class="fp__ci fp__ci--res" style="--a:28.50%;--b:69.00%"></span><span class="fp__dot fp__dot--res" style="--x:49.00%"></span></span><span class="fp__val">0.48 <span class="muted">(0.07 to 0.88)</span></span></div><p class="ruler__unit">Coverage points, Split CP at alpha 0.05; bars are 95% bootstrap intervals over seeds, or over seeds and the 442 rows.</p></figure></div>
+</div>
+</section>
+
+<section class="section g2m" id="study" aria-labelledby="study-h">
+<div class="wrap study__wrap">
+<div class="group study__a">
+<div class="section-head">
+<h2 id="study-h">Split CP at alpha 0.05: search rows against untouched rows</h2>
+<p>Over 100 of 100 seeds, the drop on the 110 search rows is 3.95 points (3.57 to 4.33). On the 111 untouched rows the same corruption costs 2.53 points (2.07 to 3.00).</p>
+</div>
+<div class="stack study__text">
+<h3>Savage's selection on the scored rows</h3>
+<p>Choosing the corruption on the rows that are then scored adds 1.41 points (0.93 to 1.90), or 0.91 (0.43 to 1.36) under the order-statistic rescore. It grows as fewer rows score each candidate. The paper does not say whether it scored coverage on the search rows; we infer it did and ask the authors.</p>
+<h3>Savage's excess over a random column</h3>
+<p>A control that blanks a random column in random rows loses 1.85 points (1.50 to 2.21) on untouched rows. Savage's drop exceeds this random-column, random-row best-of-K control by 0.68 (0.24 to 1.13), which mixes column choice with the row pattern.</p>
+</div>
+</div>
+<div class="group study__b"><figure class="slope" role="img" aria-label="Coverage points lost per seed, Split CP at alpha 0.05, 100 seeds: search rows on the left, untouched rows on the right. Mean 3.95 to 2.53; random control 3.21 to 1.85."><ul class="ruler__legend"><li><span class="key key--seed" aria-hidden="true"></span>One seed (100)</li><li><span class="key key--savage" aria-hidden="true"></span>Savage, mean over seeds</li><li><span class="key key--random" aria-hidden="true"></span>Random-column control, mean</li></ul><div class="slope__plot"><span class="slope__y" style="--y:91.00%">-5</span><span class="slope__y" style="--y:68.22%">0</span><span class="slope__y" style="--y:45.44%">5</span><span class="slope__y" style="--y:22.67%">10</span><div class="slope__area"><svg viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="sl-grid" x1="0" x2="640" y1="327.6" y2="327.6"/><line class="sl-grid" x1="0" x2="640" y1="245.6" y2="245.6"/><line class="sl-grid" x1="0" x2="640" y1="163.6" y2="163.6"/><line class="sl-grid" x1="0" x2="640" y1="81.6" y2="81.6"/><line class="sl-axis" x1="0" x2="0" y1="16" y2="344"/><line class="sl-axis" x1="640" x2="640" y1="16" y2="344"/><g class="sl-seeds"><path d="M0 186.0L640 245.6M0 156.1L640 142.2M0 186.0L640 216.1M0 200.9L640 157.0M0 200.9L640 245.6M0 126.3L640 201.3M0 111.4L640 186.5M0 171.1L640 127.4M0 126.3L640 171.7M0 171.1L640 186.5M0 200.9L640 142.2M0 245.6L640 245.6M0 200.9L640 201.3M0 186.0L640 171.7M0 200.9L640 216.1M0 171.1L640 186.5M0 141.2L640 216.1M0 141.2L640 68.3M0 141.2L640 245.6M0 156.1L640 201.3M0 230.7L640 245.6M0 156.1L640 216.1M0 215.8L640 171.7M0 215.8L640 186.5M0 156.1L640 201.3M0 156.1L640 245.6M0 200.9L640 201.3M0 186.0L640 216.1M0 200.9L640 171.7M0 156.1L640 230.8M0 186.0L640 186.5M0 171.1L640 245.6M0 186.0L640 230.8M0 171.1L640 201.3M0 156.1L640 201.3M0 126.3L640 171.7M0 171.1L640 216.1M0 141.2L640 216.1M0 230.7L640 245.6M0 171.1L640 186.5M0 156.1L640 230.8M0 215.8L640 230.8M0 230.7L640 216.1M0 245.6L640 230.8M0 200.9L640 230.8M0 186.0L640 97.9M0 186.0L640 186.5M0 200.9L640 186.5M0 200.9L640 275.1M0 186.0L640 216.1M0 171.1L640 201.3M0 141.2L640 157.0M0 200.9L640 245.6M0 215.8L640 201.3M0 200.9L640 186.5M0 200.9L640 201.3M0 186.0L640 216.1M0 156.1L640 142.2M0 230.7L640 245.6M0 141.2L640 275.1M0 141.2L640 157.0M0 186.0L640 186.5M0 171.1L640 171.7M0 186.0L640 245.6M0 215.8L640 230.8M0 141.2L640 216.1M0 186.0L640 216.1M0 171.1L640 216.1M0 141.2L640 157.0M0 215.8L640 245.6M0 156.1L640 216.1M0 186.0L640 245.6M0 200.9L640 245.6M0 200.9L640 216.1M0 200.9L640 186.5M0 245.6L640 230.8M0 186.0L640 216.1M0 126.3L640 216.1M0 200.9L640 186.5M0 186.0L640 260.4M0 171.1L640 142.2M0 200.9L640 230.8M0 186.0L640 230.8M0 186.0L640 216.1M0 200.9L640 112.6M0 156.1L640 216.1M0 186.0L640 245.6M0 186.0L640 216.1M0 141.2L640 112.6M0 200.9L640 230.8M0 126.3L640 157.0M0 141.2L640 186.5M0 230.7L640 186.5M0 96.5L640 127.4M0 200.9L640 245.6M0 171.1L640 245.6M0 186.0L640 216.1M0 186.0L640 230.8M0 186.0L640 216.1M0 245.6L640 245.6"/></g><line class="sl-ctrl" x1="0" y1="193.0" x2="640" y2="215.3"/><line class="sl-mean" x1="0" y1="180.9" x2="640" y2="204.1"/></svg><span class="slope__dot" style="--x:0%;--y:50.25%"></span><span class="slope__dot" style="--x:100%;--y:56.69%"></span><span class="slope__dot slope__dot--ctrl" style="--x:0%;--y:53.60%"></span><span class="slope__dot slope__dot--ctrl" style="--x:100%;--y:59.81%"></span><span class="slope__end slope__end--l" style="--y:50.25%">3.95</span><span class="slope__end slope__end--r" style="--y:56.69%">2.53</span><span class="slope__end slope__end--l slope__end--ctrl" style="--y:53.60%">3.21</span><span class="slope__end slope__end--r slope__end--ctrl" style="--y:59.81%">1.85</span></div></div><div class="slope__x" aria-hidden="true"><span>110 search rows</span><span>111 untouched rows</span></div><p class="ruler__unit">Coverage points lost (clean minus corrupted); one line per seed.</p></figure></div>
+</div>
+</section>
+
+<section class="section" id="settings" aria-labelledby="settings-h">
+<div class="wrap">
+<div class="section-head">
+<h2 id="settings-h">All four settings, 100 seeds each: coverage points lost</h2>
+<p>Split CP at alpha 0.05 is primary; the other three are exploratory, with seed intervals and no decision rule.</p>
+</div>
+<figure class="fp" role="img" aria-label="Coverage points lost, 100 seeds per setting, with 95% intervals. Split CP, alpha 0.05 (primary): search rows 3.95, untouched rows 2.53, random-column control 1.85, excess over it 0.68, column-matched residual 0.59; Split CP, alpha 0.2 (exploratory): search rows 6.55, untouched rows 4.50, random-column control 3.14, excess over it 1.35, column-matched residual 1.32; CP-MDA-Nested, alpha 0.05 (exploratory): search rows 5.45, untouched rows 2.71, random-column control 2.22, excess over it 0.50, column-matched residual 0.56; CP-MDA-Nested, alpha 0.2 (exploratory): search rows 9.19, untouched rows 5.02, random-column control 2.92, excess over it 2.10, column-matched residual 1.55."><div class="fp__key"><ul class="ruler__legend"><li><span class="key key--savage-in" aria-hidden="true"></span>Search rows</li><li><span class="key key--savage" aria-hidden="true"></span>Untouched rows</li><li><span class="key key--random" aria-hidden="true"></span>Random-column control, untouched rows</li></ul><p class="ruler__unit">Coverage points lost, clean minus corrupted: means over 100 seeds with 95% bootstrap intervals over seeds.</p></div><div class="fp__cols"><div class="fp__col"><div class="fp__axis" aria-hidden="true"><span class="fp__axis-in"><span class="ruler__tick" style="--x:0.00%">0</span><span class="ruler__tick" style="--x:20.00%">2</span><span class="ruler__tick" style="--x:40.00%">4</span><span class="ruler__tick" style="--x:60.00%">6</span><span class="ruler__tick" style="--x:80.00%">8</span><span class="ruler__tick" style="--x:100.00%">10</span></span></div><div class="fp__set"><div class="fp__head"><p class="fp__name">Split CP, alpha 0.05<span class="muted">, target 95%, primary</span></p></div><div class="fp__row"><span class="fp__lab">Search rows</span><span class="fp__track"><span class="fp__ci fp__ci--savage-in" style="--a:35.73%;--b:43.27%"></span><span class="fp__dot fp__dot--savage-in" style="--x:39.45%"></span></span><span class="fp__val">3.95 <span class="muted">(3.57 to 4.33)</span></span></div><div class="fp__row"><span class="fp__lab">Untouched rows</span><span class="fp__track"><span class="fp__ci fp__ci--savage" style="--a:20.72%;--b:30.00%"></span><span class="fp__dot fp__dot--savage" style="--x:25.32%"></span></span><span class="fp__val">2.53 <span class="muted">(2.07 to 3.00)</span></span></div><div class="fp__row"><span class="fp__lab">Random-column control</span><span class="fp__track"><span class="fp__ci fp__ci--random" style="--a:15.05%;--b:22.07%"></span><span class="fp__dot fp__dot--random" style="--x:18.47%"></span></span><span class="fp__val">1.85 <span class="muted">(1.50 to 2.21)</span></span></div><p class="fp__out">Excess over control: random column 0.68 <span class="muted">(0.24 to 1.13)</span>, Savage's column 0.59 <span class="muted">(0.15 to 1.04)</span></p></div><div class="fp__set"><div class="fp__head"><p class="fp__name">Split CP, alpha 0.2<span class="muted">, target 80%, exploratory</span></p></div><div class="fp__row"><span class="fp__lab">Search rows</span><span class="fp__track"><span class="fp__ci fp__ci--savage-in" style="--a:59.27%;--b:72.00%"></span><span class="fp__dot fp__dot--savage-in" style="--x:65.55%"></span></span><span class="fp__val">6.55 <span class="muted">(5.93 to 7.20)</span></span></div><div class="fp__row"><span class="fp__lab">Untouched rows</span><span class="fp__track"><span class="fp__ci fp__ci--savage" style="--a:38.29%;--b:51.80%"></span><span class="fp__dot fp__dot--savage" style="--x:44.95%"></span></span><span class="fp__val">4.50 <span class="muted">(3.83 to 5.18)</span></span></div><div class="fp__row"><span class="fp__lab">Random-column control</span><span class="fp__track"><span class="fp__ci fp__ci--random" style="--a:26.85%;--b:36.04%"></span><span class="fp__dot fp__dot--random" style="--x:31.44%"></span></span><span class="fp__val">3.14 <span class="muted">(2.68 to 3.60)</span></span></div><p class="fp__out">Excess over control: random column 1.35 <span class="muted">(0.62 to 2.09)</span>, Savage's column 1.32 <span class="muted">(0.68 to 1.98)</span></p></div></div><div class="fp__col"><div class="fp__axis" aria-hidden="true"><span class="fp__axis-in"><span class="ruler__tick" style="--x:0.00%">0</span><span class="ruler__tick" style="--x:20.00%">2</span><span class="ruler__tick" style="--x:40.00%">4</span><span class="ruler__tick" style="--x:60.00%">6</span><span class="ruler__tick" style="--x:80.00%">8</span><span class="ruler__tick" style="--x:100.00%">10</span></span></div><div class="fp__set"><div class="fp__head"><p class="fp__name">CP-MDA-Nested, alpha 0.05<span class="muted">, target 95%, exploratory</span></p></div><div class="fp__row"><span class="fp__lab">Search rows</span><span class="fp__track"><span class="fp__ci fp__ci--savage-in" style="--a:50.18%;--b:59.18%"></span><span class="fp__dot fp__dot--savage-in" style="--x:54.55%"></span></span><span class="fp__val">5.45 <span class="muted">(5.02 to 5.92)</span></span></div><div class="fp__row"><span class="fp__lab">Untouched rows</span><span class="fp__track"><span class="fp__ci fp__ci--savage" style="--a:21.62%;--b:32.61%"></span><span class="fp__dot fp__dot--savage" style="--x:27.12%"></span></span><span class="fp__val">2.71 <span class="muted">(2.16 to 3.26)</span></span></div><div class="fp__row"><span class="fp__lab">Random-column control</span><span class="fp__track"><span class="fp__ci fp__ci--random" style="--a:17.39%;--b:27.03%"></span><span class="fp__dot fp__dot--random" style="--x:22.16%"></span></span><span class="fp__val">2.22 <span class="muted">(1.74 to 2.70)</span></span></div><p class="fp__out">Excess over control: random column 0.50 <span class="muted">(-0.03 to 1.00)</span>, Savage's column 0.56 <span class="muted">(0.05 to 1.07)</span></p></div><div class="fp__set"><div class="fp__head"><p class="fp__name">CP-MDA-Nested, alpha 0.2<span class="muted">, target 80%, exploratory</span></p></div><div class="fp__row"><span class="fp__lab">Search rows</span><span class="fp__track"><span class="fp__ci fp__ci--savage-in" style="--a:85.36%;--b:98.64%"></span><span class="fp__dot fp__dot--savage-in" style="--x:91.91%"></span></span><span class="fp__val">9.19 <span class="muted">(8.54 to 9.86)</span></span></div><div class="fp__row"><span class="fp__lab">Untouched rows</span><span class="fp__track"><span class="fp__ci fp__ci--savage" style="--a:41.71%;--b:58.38%"></span><span class="fp__dot fp__dot--savage" style="--x:50.18%"></span></span><span class="fp__val">5.02 <span class="muted">(4.17 to 5.84)</span></span></div><div class="fp__row"><span class="fp__lab">Random-column control</span><span class="fp__track"><span class="fp__ci fp__ci--random" style="--a:22.25%;--b:36.49%"></span><span class="fp__dot fp__dot--random" style="--x:29.19%"></span></span><span class="fp__val">2.92 <span class="muted">(2.23 to 3.65)</span></span></div><p class="fp__out">Excess over control: random column 2.10 <span class="muted">(1.41 to 2.82)</span>, Savage's column 1.55 <span class="muted">(0.78 to 2.34)</span></p></div></div></div></figure>
+</div>
+</section>
+
+<section class="section" id="records" aria-labelledby="records-h">
+<div class="wrap">
+<div class="section-head">
+<h2 id="records-h">Seed records of the Savage search</h2>
+<p>Open any of the 400 records of the primary run.</p>
+</div>
+<p id="status" class="rec-status" role="status" aria-live="polite" aria-busy="true">Loading the 400 seed records</p>
+<div id="error" class="rec-error" hidden>
+<p>The seed records did not load. Check the connection and try again.</p>
+<button id="retry" class="btn btn--secondary" type="button">Retry</button>
+</div>
+<noscript><p>The record explorer needs JavaScript. The figures above are static and the records are in data.json.</p></noscript>
+<div id="app" class="rec" hidden></div>
+</div>
+</section>
+
+<section class="section" id="checks" aria-labelledby="checks-h">
+<div class="wrap">
+<div class="section-head">
+<h2 id="checks-h">Three checks on the Split CP result at alpha 0.05</h2>
+</div>
+<div class="grid grid--top">
+<div class="span-6 stack">
+<h3>The label-free flag</h3>
+<p>A 5-fold cross-validated logistic regression predicts, from the other 9 columns alone, which rows of the corrupted column are missing. Over 99 seeds its AUC averages 0.723 (0.704 to 0.741) on Savage corruptions and 0.495 (0.480 to 0.510) on the random-column control; it scores below 0.6 on 10 of 99 Savage corruptions (Clopper-Pearson 5.0% to 17.8%). Its Spearman correlation with the held-out drop is 0.09 (-0.09 to 0.27; chance 0): the flag sees missingness that depends on other columns, and its value does not track lost coverage.</p>
+<figure class="fl" role="img" aria-label="Label-free flag AUC per seed, Split CP at alpha 0.05: Savage mean 0.723 (0.704 to 0.741), random control mean 0.495 (0.480 to 0.510); chance is 0.5."><ul class="ruler__legend"><li><span class="key key--seed-t" aria-hidden="true"></span>One seed</li><li><span class="key key--chance" aria-hidden="true"></span>Chance, 0.5</li></ul><div class="fl__axis" aria-hidden="true"><span class="fl__axis-in"><span class="ruler__tick" style="--x:14.29%">0.4</span><span class="ruler__tick" style="--x:28.57%">0.5</span><span class="ruler__tick" style="--x:42.86%">0.6</span><span class="ruler__tick" style="--x:71.43%">0.8</span><span class="ruler__tick" style="--x:100.00%">1.0</span></span></div><div class="fl__plot"><span class="fl__chance" style="--x:28.57%" aria-hidden="true"></span><div class="fl__row"><span class="fl__lab">Savage, 99 seeds</span><span class="fl__track"><svg class="fl__svg fl__svg--savage" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M537.1 0v16M620.4 0v16M690.0 0v16M454.9 0v16M500.2 0v16M739.6 0v16M630.1 0v16M669.4 0v16M667.5 0v16M485.5 0v16M735.7 0v16M719.1 0v16M721.2 0v16M540.1 0v16M673.5 0v16M238.8 0v16M643.6 0v16M702.4 0v16M325.6 0v16M546.0 0v16M709.5 0v16M416.8 0v16M677.0 0v16M742.4 0v16M684.1 0v16M424.4 0v16M840.6 0v16M577.4 0v16M594.3 0v16M496.8 0v16M587.5 0v16M631.6 0v16M732.2 0v16M658.4 0v16M743.0 0v16M733.8 0v16M590.4 0v16M571.1 0v16M510.3 0v16M725.3 0v16M588.2 0v16M524.8 0v16M704.7 0v16M594.6 0v16M718.2 0v16M679.1 0v16M655.2 0v16M576.3 0v16M755.5 0v16M448.3 0v16M763.7 0v16M553.8 0v16M471.4 0v16M620.1 0v16M735.0 0v16M768.1 0v16M600.6 0v16M115.3 0v16M617.9 0v16M409.0 0v16M531.6 0v16M762.3 0v16M557.0 0v16M448.0 0v16M844.7 0v16M597.3 0v16M427.9 0v16M709.8 0v16M601.0 0v16M678.8 0v16M688.7 0v16M655.6 0v16M703.8 0v16M359.7 0v16M429.2 0v16M464.6 0v16M387.0 0v16M472.7 0v16M623.7 0v16M578.7 0v16M770.4 0v16M352.3 0v16M565.9 0v16M633.0 0v16M715.8 0v16M470.5 0v16M491.7 0v16M662.8 0v16M632.9 0v16M817.9 0v16M524.8 0v16M515.7 0v16M634.3 0v16M756.7 0v16M504.8 0v16M672.2 0v16M747.8 0v16M659.3 0v16M764.7 0v16"/></svg><span class="fl__mean" style="--x:60.43%"></span></span><span class="fl__val">0.723 <span class="muted">(0.704 to 0.741)</span></span></div><div class="fl__row"><span class="fl__lab">Random control, 99 seeds</span><span class="fl__track"><svg class="fl__svg fl__svg--random" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M375.8 0v16M260.9 0v16M293.0 0v16M407.4 0v16M372.6 0v16M391.3 0v16M134.2 0v16M0.0 0v16M305.3 0v16M105.3 0v16M211.0 0v16M279.0 0v16M343.9 0v16M220.9 0v16M485.9 0v16M490.3 0v16M173.0 0v16M88.1 0v16M365.2 0v16M182.1 0v16M295.5 0v16M98.4 0v16M74.6 0v16M310.1 0v16M341.9 0v16M354.7 0v16M310.0 0v16M214.9 0v16M310.9 0v16M200.8 0v16M240.0 0v16M290.5 0v16M349.0 0v16M241.1 0v16M305.0 0v16M234.9 0v16M481.4 0v16M260.3 0v16M320.2 0v16M220.3 0v16M123.4 0v16M425.7 0v16M341.4 0v16M300.1 0v16M424.0 0v16M187.7 0v16M360.3 0v16M195.8 0v16M226.0 0v16M170.4 0v16M293.7 0v16M205.3 0v16M235.9 0v16M341.8 0v16M197.0 0v16M243.5 0v16M307.5 0v16M353.5 0v16M190.2 0v16M274.4 0v16M489.5 0v16M359.1 0v16M329.4 0v16M322.9 0v16M319.1 0v16M168.4 0v16M151.6 0v16M358.6 0v16M288.9 0v16M115.6 0v16M380.9 0v16M457.0 0v16M275.4 0v16M451.9 0v16M286.6 0v16M301.1 0v16M358.3 0v16M263.2 0v16M294.8 0v16M248.6 0v16M237.4 0v16M150.1 0v16M481.1 0v16M274.6 0v16M432.3 0v16M386.3 0v16M376.2 0v16M281.7 0v16M365.2 0v16M267.2 0v16M366.7 0v16M306.7 0v16M199.5 0v16M232.4 0v16M363.8 0v16M136.3 0v16M228.7 0v16M143.4 0v16M0.0 0v16"/></svg><span class="fl__mean" style="--x:27.86%"></span></span><span class="fl__val">0.495 <span class="muted">(0.480 to 0.510)</span></span></div></div><p class="ruler__unit">Flag AUC per seed; the long tick is the mean, the value its 95% bootstrap interval.</p></figure>
+</div>
+<div class="span-6 start-7 stack">
+<h3>Quantile definition and 10 noise redraws</h3>
+<p>With the order-statistic quantile in place of numpy's linear interpolation, clean held-out coverage rises from 94.76 to 95.32. Rescoring the same corruptions gives a selection share of 0.91 (0.43 to 1.36) and a held-out drop of 2.58 (2.12 to 3.04); run end to end on fresh seeds 200 to 299, the share is 1.21 (0.66 to 1.72). Ten fresh noise draws give a held-out drop of 2.30 (1.85 to 2.79), against 2.53 with Savage's own draw (seed 42).</p>
+<figure class="fp fp--checks" role="img" aria-label="Split CP at alpha 0.05, coverage points with 95% intervals: Selection, linear quantile 1.41 (0.93 to 1.90); Selection, order statistic rescore 0.91 (0.43 to 1.36); Selection, end to end, seeds 200 to 299 1.21 (0.66 to 1.72); Untouched rows, Savage's draw 2.53 (2.07 to 3.00); Untouched rows, 10 fresh draws 2.30 (1.85 to 2.79)."><div class="fp__axis" aria-hidden="true"><span class="fp__axis-in"><span class="ruler__tick" style="--x:0.00%">0</span><span class="ruler__tick" style="--x:25.00%">1</span><span class="ruler__tick" style="--x:50.00%">2</span><span class="ruler__tick" style="--x:75.00%">3</span><span class="ruler__tick" style="--x:100.00%">4</span></span></div><div class="fp__row"><span class="fp__lab">Selection, linear quantile</span><span class="fp__track"><span class="fp__ci fp__ci--savage-in" style="--a:23.25%;--b:47.50%"></span><span class="fp__dot fp__dot--savage-in" style="--x:35.25%"></span></span><span class="fp__val">1.41 <span class="muted">(0.93 to 1.90)</span></span></div><div class="fp__row"><span class="fp__lab">Selection, order statistic rescore</span><span class="fp__track"><span class="fp__ci fp__ci--savage-in" style="--a:10.75%;--b:34.00%"></span><span class="fp__dot fp__dot--savage-in" style="--x:22.75%"></span></span><span class="fp__val">0.91 <span class="muted">(0.43 to 1.36)</span></span></div><div class="fp__row"><span class="fp__lab">Selection, end to end, seeds 200 to 299</span><span class="fp__track"><span class="fp__ci fp__ci--savage-in" style="--a:16.50%;--b:43.00%"></span><span class="fp__dot fp__dot--savage-in" style="--x:30.25%"></span></span><span class="fp__val">1.21 <span class="muted">(0.66 to 1.72)</span></span></div><div class="fp__row"><span class="fp__lab">Untouched rows, Savage's draw</span><span class="fp__track"><span class="fp__ci fp__ci--savage" style="--a:51.75%;--b:75.00%"></span><span class="fp__dot fp__dot--savage" style="--x:63.25%"></span></span><span class="fp__val">2.53 <span class="muted">(2.07 to 3.00)</span></span></div><div class="fp__row"><span class="fp__lab">Untouched rows, 10 fresh draws</span><span class="fp__track"><span class="fp__ci fp__ci--savage" style="--a:46.25%;--b:69.75%"></span><span class="fp__dot fp__dot--savage" style="--x:57.50%"></span></span><span class="fp__val">2.30 <span class="muted">(1.85 to 2.79)</span></span></div><p class="ruler__unit">Coverage points, Split CP at alpha 0.05, 100 seeds a row; bars are 95% bootstrap intervals.</p></figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section ground-brand" id="limits" aria-labelledby="limits-h">
+<div class="wrap grid grid--top">
+<div class="span-6 stack">
+<div class="section-head"><h2 id="limits-h">Limits and validation of the Savage rebuild</h2></div>
+<ul class="rows plain">
+<li>One dataset, one 30% budget, linear base models and missing values only; every interval is conditional on the one 442-row dataset. The paper's test-set size, base regressor and calibration source are unstated, so these numbers describe this setup.</li>
+<li>A second implementation, sharing no study code, rescored the recorded patterns: 2800 of 2800 per-cell values on 400 cells, the random-column control on 400 of 400, 15 of 15 planted corruptions rejected; for the two amendments, 18 of 18 checks and 23 of 23. It does not rerun the Savage search.</li>
+<li>Clean reruns in fresh environments matched 10,000 of 10,000 cohort values and found 0 differences over 297,000 plus 4,208 amendment values; same code and seeds, so they show determinism only.</li>
+<li>Two evaluation runs stopped early, at 233 and 6 of 400 cells; their 239 finished cells equal the primary run.</li>
+<li>Every number here is a labelled claim in claims.json.</li>
+</ul>
+</div>
+<div class="span-6 start-7 stack">
+<figure class="mx" role="img" aria-label="The 400 seed records, one square each, in four rows by setting, shaded by how many held-out rows Savage's corruption cost."><ul class="ruler__legend"><li><span class="key key--mx0" aria-hidden="true"></span>No held-out row lost</li><li><span class="key key--mx1" aria-hidden="true"></span>One or two rows lost</li><li><span class="key key--mx2" aria-hidden="true"></span>Three or more rows lost</li></ul><div class="mx__row"><span class="mx__name">Split CP, alpha 0.05</span><span class="mx__cells"><i></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i></i><i class="m2"></i><i></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m1"></i><i></i><i class="m2"></i><i class="m1"></i><i class="m1"></i><i class="m1"></i><i class="m1"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m1"></i><i class="m1"></i><i class="m1"></i><i class="m1"></i><i class="m2"></i><i></i><i class="m1"></i><i></i><i></i><i class="m1"></i><i class="m2"></i><i class="m1"></i><i class="m1"></i><i class="m1"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m1"></i><i class="m1"></i><i class="m1"></i><i class="m2"></i><i class="m1"></i><i></i><i class="m1"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i></i><i class="m1"></i><i class="m1"></i><i class="m1"></i><i></i></span></div><div class="mx__row"><span class="mx__name">Split CP, alpha 0.2</span><span class="mx__cells"><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m1"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m1"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m1"></i><i></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i></span></div><div class="mx__row"><span class="mx__name">CP-MDA-Nested, alpha 0.05</span><span class="mx__cells"><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m1"></i><i></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i></i><i></i><i class="m1"></i><i class="m1"></i><i></i><i class="m2"></i><i></i><i class="m1"></i><i class="m2"></i><i class="m1"></i><i class="m1"></i><i class="m1"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i></i><i class="m2"></i><i class="m1"></i><i></i><i></i><i class="m2"></i><i></i><i class="m1"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m1"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m1"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i></i><i></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i></i><i></i><i></i><i class="m1"></i><i></i><i class="m2"></i><i></i><i class="m2"></i><i class="m1"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i></span></div><div class="mx__row"><span class="mx__name">CP-MDA-Nested, alpha 0.2</span><span class="mx__cells"><i class="m2"></i><i class="m1"></i><i class="m1"></i><i></i><i></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m1"></i><i class="m1"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i></i><i></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i><i class="m2"></i></span></div><p class="ruler__unit">One square per seed record, seeds in order; held-out rows lost to the corruption.</p></figure>
+<div class="note"><h3>Unrun Savage checks and arms</h3>
+<p>Split CP at alpha 0.2 end to end under the order statistic, the random-column excess under the order-statistic rescore, a check of the 0.65-point clean gap between the two row sets, a test-row corruption arm, a calibration-source ablation, an MCAR to MNAR dose-response, a budget curve and the paper's other datasets (HMDA has 3.2 million rows).</p></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<div class="wrap">
+<div class="closing__cta close--type">
+<div class="section-head">
+<h2 id="close-h">Compare the 400 seed records</h2>
+<p>Each record downloads as JSON with the data hash and claim ids; tools/check_export.py checks it against the results.</p>
+</div>
+<a class="btn btn--primary btn--xl btn--wide" href="#records">Compare seed records<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+</div>
+<div class="closing__links">
+<div class="grid">
+<div class="span-4 stack-4">
+<a class="nav__logo" href="#main">Savage coverage study</a>
+<p class="footer__lede">A held-out check of one conformal result in the Savage paper.</p>
+</div>
+<div class="span-2 footer__col"><h3>Paper</h3><ul><li><a href="#paper">Coverage test</a></li><li><a href="#method">Method</a></li></ul></div>
+<div class="span-2 footer__col"><h3>Study</h3><ul><li><a href="#control">Control</a></li><li><a href="#study">Results</a></li><li><a href="#settings">Settings</a></li><li><a href="#checks">Checks</a></li><li><a href="#limits">Limits</a></li></ul></div>
+<div class="span-4 footer__col"><h3>Records</h3><ul><li><a href="#records">Seed records</a></li><li><a href="data.json">data.json</a></li><li><a href="https://github.com/Harsh23Kashyap/heldout-coverage-study">Code and saved evidence</a></li><li><a href="https://github.com/Harsh23Kashyap/heldout-coverage-study/archive/refs/heads/main.zip">Download source</a></li><li><a href="assets/LICENSE">Motion asset license</a></li><li><a href="fonts/LICENSE">Font licenses</a></li></ul></div>
+</div>
+<div class="footer__legal">
+<p>Study and website by Harsh Kashyap.</p>
+<p>An independent study of "Stress-Testing ML Pipelines with Adversarial Data Corruption" (Savage, arXiv 2506.01230); not affiliated with or endorsed by its authors.</p>
+<p>Code: Savage (MIT, unchanged); CP-MDA-Nested after Zaffran et al. (MIT). Page: tasteskill (MIT), Instrument fonts (SIL OFL 1.1), unslop by Damir Sokolovsky (CC BY 4.0).</p>
+</div>
+</div>
+</div>
+</footer>
+
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+</body>
+</html>

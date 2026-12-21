@@ -1,0 +1,56 @@
+{
+ "label": "clean rerun",
+ "scope": "AMENDMENT-3.md column-matched control (400 cells) and AMENDMENT-4.md order-statistic run (100 cells); results/rerun.json, the first rerun record, covers the sealed cohort and is unchanged",
+ "environment": "fresh venv built from the sealed environment/uv.lock with uv sync --frozen --no-cache into private/rerun-env-amend/.venv (UV_NO_CACHE=1, wheels downloaded again); src/ and validate/ __pycache__ removed before the run; workers get one BLAS thread and PYTHONHASHSEED=0 from the runners",
+ "commands": [
+  "cd environment && UV_PROJECT_ENVIRONMENT=<pkg>/private/rerun-env-amend/.venv UV_NO_CACHE=1 uv sync --frozen --no-cache --no-install-project -p /usr/bin/python3",
+  "cd toolkit && PRT_HEAVY_GB=2 python3 -m prt heavy -- <fresh python> -B <pkg>/src/run_colmatch.py <pkg>/results/eval-run1c <pkg>/results/colmatch-rerun --workers 6",
+  "cd toolkit && PRT_HEAVY_GB=2 python3 -m prt heavy -- <fresh python> -B <pkg>/src/run_os.py <pkg>/results/os-rerun --alphas 0.05 --workers 6",
+  "<fresh python> -B <pkg>/src/analyze_colmatch.py <pkg>/results/eval-run1c <pkg>/results/colmatch-rerun <pkg>/results/colmatch-rerun-summary.json",
+  "<fresh python> -B <pkg>/src/analyze_os.py <pkg>/results/os-rerun <pkg>/results/os-rerun-summary.json",
+  "python3 validate/compare_rerun_amendments.py results/rerun-amendments.json"
+ ],
+ "compared": [
+  "results/colmatch-rerun/cells/*.json vs results/colmatch-run1/cells/*.json: every field except seconds",
+  "results/os-rerun/cells/*.json vs results/os-run1/cells/*.json: every field except seconds",
+  "results/colmatch-rerun-summary.json vs results/colmatch-run1-summary.json: every field except run directories",
+  "results/os-rerun-summary.json vs results/os-run1-summary.json: every field except run_dir",
+  "receipts: every command runs the fresh venv python and exits 0"
+ ],
+ "excluded_fields": [
+  "colmatch_run_dir",
+  "run_dir",
+  "seconds",
+  "stored_run_dir"
+ ],
+ "tolerances": {
+  "per-cell values": "exact (PROTOCOL.md Rerun tolerance)",
+  "summaries": "exact"
+ },
+ "counts": {
+  "results/colmatch-rerun": {
+   "cells_first": 400,
+   "cells_rerun": 400,
+   "values_compared": 297000
+  },
+  "results/os-rerun": {
+   "cells_first": 100,
+   "cells_rerun": 100,
+   "values_compared": 4208
+  },
+  "results/colmatch-rerun-summary.json": {
+   "values_compared": 1480
+  },
+  "results/os-rerun-summary.json": {
+   "values_compared": 417
+  }
+ },
+ "receipts_ok": {
+  "results/colmatch-rerun": 400,
+  "results/os-rerun": 100
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0,
+ "environment_verified": "checked at 03:36 on 14 Dec: the fresh venv (private/rerun-env-amend/.venv, created 02:57:30, CPython 3.9.6, uv 0.11.31) holds 25 packages, each at the version pinned in environment/uv.lock and equal to the first run's venv; every rerun receipt (400 + 100) names the fresh python. The uv sync command and its no-cache flags are as written by the earlier attempt of this stage; its build log was not kept, so the cache setting is recorded, not re-verified."
+}
