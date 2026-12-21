@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 claims = {c["id"]: c for c in json.loads((ROOT.parent / "claims.json").read_text())["claims"]}
 
 SERIF = str(ROOT / "node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff")
-SANS = "/System/Library/Fonts/Helvetica.ttc"
+SANS = str(ROOT / "node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2")
 PAPER, INK, MUTED, MOSS, OCHRE, SLATE, SURFACE = "#f7f6f2", "#26261f", "#5d5c52", "#4d6b2f", "#a3600a", "#2f6aa8", "#ecebe4"
 
 rows = [

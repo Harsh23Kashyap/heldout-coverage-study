@@ -4,7 +4,7 @@
     {
       "path": ".gitignore",
       "received_sha256": null,
-      "public_sha256": "9e87bada2eeed990f9a4c0afa893640f73bf1a404ff73de0951f613c49f9dd51"
+      "public_sha256": "2aa308af73dca72468fd5f7cfd6ead80ed4356c55e5e20d7a74b4809e1fa4ac3"
     },
     {
       "path": "DISTRIBUTION_INPUTS.json",
@@ -10232,6 +10232,11 @@
       "public_sha256": "e84428707883cd6e37478413d324a7205476c592752428c92ed0283fac9c1f41"
     },
     {
+      "path": "website/README.md",
+      "received_sha256": "ab84a3043f4d3370d183a98465d26405df7b916546daa3e5253b2291892acb99",
+      "public_sha256": "9db84582666eec2c4fe48fc655322411f4aa997e1a7c8ecd2d1cd63c99cae62a"
+    },
+    {
       "path": "website/TASTE_REVIEW.md",
       "received_sha256": "0f76df205a5b7d7895c31d169d0a24501aa577f3860a3837c3e7099cd3f4a3ca",
       "public_sha256": "4633c11a3fce0aefe43a56af875279150aa95c5d716717347884db82a17a087c"
@@ -10254,7 +10259,7 @@
     {
       "path": "website/build/render_share.py",
       "received_sha256": "86c61c7dafb4d048a83c9b6cb003b8a47f56c3b4f20dab943b218b059601296b",
-      "public_sha256": "cae15924d2c080e17d3e3f623ba55c13f07445fde541afeba148683776678ac9"
+      "public_sha256": "5922def26d70d313fd1266598626eac1337bc030bdb6ff029372b6bc1eee1a5b"
     },
     {
       "path": "website/design-entry.json",
@@ -10289,7 +10294,7 @@
     {
       "path": "website/dist/share.jpg",
       "received_sha256": "320c0fde1c7647810ea0ff0edaaec335fd987bc7e27f80aab557b33db1a2c4b6",
-      "public_sha256": "a1d204dbd3edb54f96f6225d99f20817b79428ad3d67cdc62ebb6b04a5b8b195"
+      "public_sha256": "a5a517f096bd670ce049431249cc77e808988d41bbfe7ea0c5cfd19ec68f21ea"
     },
     {
       "path": "website/index.html",
@@ -10299,7 +10304,12 @@
     {
       "path": "website/public/share.jpg",
       "received_sha256": "320c0fde1c7647810ea0ff0edaaec335fd987bc7e27f80aab557b33db1a2c4b6",
-      "public_sha256": "a1d204dbd3edb54f96f6225d99f20817b79428ad3d67cdc62ebb6b04a5b8b195"
+      "public_sha256": "a5a517f096bd670ce049431249cc77e808988d41bbfe7ea0c5cfd19ec68f21ea"
+    },
+    {
+      "path": "website/requirements-build.txt",
+      "received_sha256": null,
+      "public_sha256": "41b54a6fb2918667ca47a61d73b522629d84490f3d78f0f20b21135faba10d35"
     },
     {
       "path": "website/src/playback.ts",

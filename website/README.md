@@ -1,11 +1,28 @@
-# Savage coverage study: website
+# Held-out coverage study: website
 
-A one-page static site (Vite and TypeScript) for the held-out check of the Savage conformal coverage result.
+A static Vite and TypeScript viewer of saved conformal-coverage results. No fitting or search runs during the build.
 
-Build: `npm ci`, then `SITE_URL=https://savage-coverage-study.pages.dev/ npm run build`, then `npm run check`.
+## Build
 
-- `npm run data` writes `public/data.json` from the validated results (`build/project_data.py`: the 400 cells of results/eval-run1c with, for each, the column-matched control of results/colmatch-run1), the three static figures (`build/render_figures.py`) and `public/share.jpg` (`build/render_share.py`, which refuses a value that no claim in claims.json states).
-- `SITE_URL` makes og:image and the canonical link absolute and writes `sitemap.xml` with the one page. The name `savage-coverage-study` is proposed, not reserved; if the host gives another URL, rebuild with that URL. Without `SITE_URL` the build keeps relative links and writes no sitemap.
-- `SITE_BASE` sets the path the host serves the site under (default `./`).
-- The page carries `noindex` and `robots.txt` disallows crawling until the owner publishes it.
-- From the package folder, `python3 website/tools/check_export.py <file>` checks a record downloaded from the seed explorer against the results, its column-matched control included.
+The website has a separate Python build dependency. It was checked with Python 3.14.7, Pillow 12.3.0 and Node 24.24.0. The original Python 3.9 research environment stays separate. Pillow requires Python 3.10 or later.
+
+From the repository root:
+
+```
+python3 -m venv .website-build-env
+source .website-build-env/bin/activate
+python -m pip install -r website/requirements-build.txt
+cd website
+npm ci
+SITE_URL=https://harsh-heldout-coverage-study.dhruv249983.chatgpt.site npm run build
+npm run check
+npm run preview
+```
+
+Both fonts used by the share image come from the pinned npm packages; the renderer no longer relies on a system Helvetica font. Font and motion-asset license texts are served with the website.
+
+`npm run data` verifies the historical validation input hashes or their declared exact path-redaction pairs, then writes the 400 records, eight figures and share image. Numeric cell inputs never receive an exception. `SITE_URL` makes the share image and canonical URL absolute. `SITE_BASE` defaults to `/`. The original noindex/robots policy remains; publication alone does not change it.
+
+From the repository root, `python3 website/tools/check_export.py <record.json>` checks a browser export against the saved cells, its column-matched control, derived differences and exact evidence-ID set. Malformed JSON and non-finite differences fail with an explanation.
+
+`python3 validate/compare_saved_runs.py <new-output.json>` compares archived runs and transformed historical receipt copies. It does not execute a new experiment. See the root README and publication notes for the distinct original-receipt and public-distribution scopes.
