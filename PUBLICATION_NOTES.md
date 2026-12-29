@@ -9,3 +9,5 @@ The portable saved-run comparator checks 400 cohort, 400 column-matched and 100 
 The export consumer now rejects malformed JSON, incomplete evidence ID sets and non-finite derived differences. All 400 previously downloaded UI records remain accepted; those are not 400 new downloads. Font and motion asset license texts remain served. Existing playback, reduced-motion, menu, chart labelling and responsive repairs are retained. No research values, intervals or exploratory labels were changed for presentation.
 
 Full original-file reading, spoken screen-reader, OS-level motion and independent usability reviews remain open. Hosting and current checks are recorded separately after deployment. No outreach was sent.
+
+Humanizer review: clarified seven headings/instructions and the reduced-motion message. Numerical HTML tokens, claims and saved results are unchanged. Build and saved-data projection pass for 400 cells, 48 claims and four groups. Targeted browser/export checks are separate release evidence. No fitting, search, resampling or new experiment was executed.

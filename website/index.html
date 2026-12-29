@@ -70,7 +70,7 @@
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head">
         <div>
-          <h1 id="hero-h">Savage's drop, checked on held-out rows</h1>
+          <h1 id="hero-h">Does Savage's coverage drop persist on held-out rows?</h1>
           <!-- the lead stands from the first paint and settles with the ruler (data-enter-media), so the largest text
                on the first screen paints with the first frame; the h1 still rises and the buttons fade in -->
           <p class="hero__lead" data-enter-media>We rescored Savage’s choice on 111 unseen Diabetes rows. For Split CP at alpha 0.05, its extra coverage loss over a column-matched random control remained unresolved under the seed-and-row bootstrap.</p>
@@ -136,7 +136,7 @@
             </div></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Score Savage's pick on rows nobody searched</h3>
+            <h3>Evaluate the chosen corruption on held-out rows</h3>
             <p>The chosen corruption is scored on the 111 held-out rows, beside the best of 635 random draws with as many rows blanked.</p>
             <figure class="mo-pc__visual"><div class="win" role="img" aria-label="Seed 102 held-out coverage: clean 105, Savage 103, random control 104, of 111 rows">
               <div class="tally" style="--n:111;--a:105;--b:103"><span class="tally__label">Held-out, Savage</span><span class="tally__track"><span class="tally__clean"></span><span class="tally__corrupt"></span></span><span class="tally__nums">105 to 103 of 111</span></div>
@@ -159,7 +159,7 @@
         <div class="stack study__text">
           <h3>Held-out drop, Savage minus this control</h3>
           <p>Over 100 of 100 seeds, Savage's held-out drop is larger by 0.59 points (0.15 to 1.04 over seeds; -0.02 to 1.22 with the 442 rows resampled too). The sealed reading needs both above 0, so at 111 held-out rows a seed the two cannot yet be told apart. One row is 0.90 points.</p>
-          <h3>Savage's residual under the order statistic</h3>
+          <h3>Extra coverage loss with the order-statistic quantile</h3>
           <p>Rescored, it is 0.51 (0.09 to 0.95; -0.06 to 1.13 with rows); end to end on fresh seeds 200 to 299, 0.48 (0.07 to 0.88, seeds only). This control's held-out drop is 1.95 (1.58 to 2.32) against Savage's 2.53.</p>
         </div>
       </div>
@@ -175,7 +175,7 @@
           <p>Over 100 of 100 seeds, the drop on the 110 search rows is 3.95 points (3.57 to 4.33). On the 111 untouched rows the same corruption costs 2.53 points (2.07 to 3.00).</p>
         </div>
         <div class="stack study__text">
-          <h3>Savage's selection on the scored rows</h3>
+          <h3>Effect of selecting and scoring on the same rows</h3>
           <p>Choosing the corruption on the rows that are then scored adds 1.41 points (0.93 to 1.90), or 0.91 (0.43 to 1.36) under the order-statistic rescore. It grows as fewer rows score each candidate. The paper does not say whether it scored coverage on the search rows; we infer it did and ask the authors.</p>
           <h3>Savage's excess over a random column</h3>
           <p>A control that blanks a random column in random rows loses 1.85 points (1.50 to 2.21) on untouched rows. Savage's drop exceeds this random-column, random-row best-of-K control by 0.68 (0.24 to 1.13), which mixes column choice with the row pattern.</p>
@@ -199,11 +199,11 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="records-h">Seed records of the Savage search</h2>
-        <p>Open any of the 400 records of the primary run.</p>
+        <p>Choose any of the 400 records from the primary run.</p>
       </div>
       <p id="status" class="rec-status" role="status" aria-live="polite" aria-busy="true">Loading the 400 seed records</p>
       <div id="error" class="rec-error" hidden>
-        <p>The seed records did not load. Check the connection and try again.</p>
+        <p>The seed records could not load. Check your connection and try again.</p>
         <button id="retry" class="btn btn--secondary" type="button">Retry</button>
       </div>
       <noscript><p>The record explorer needs JavaScript. The figures above are static and the records are in data.json.</p></noscript>
@@ -245,7 +245,7 @@
       </div>
       <div class="span-6 start-7 stack">
         <!--figure:matrix-->
-        <div class="note"><h3>Unrun Savage checks and arms</h3>
+        <div class="note"><h3>Checks and experiment arms not yet run</h3>
         <p>Split CP at alpha 0.2 end to end under the order statistic, the random-column excess under the order-statistic rescore, a check of the 0.65-point clean gap between the two row sets, a test-row corruption arm, a calibration-source ablation, an MCAR to MNAR dose-response, a budget curve and the paper's other datasets (HMDA has 3.2 million rows).</p></div>
       </div>
     </div>

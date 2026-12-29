@@ -80,7 +80,7 @@ export function mountRecords(app: HTMLElement, data: StudyData): void {
         <button class="btn btn--secondary" type="button" id="play" aria-pressed="false">Play 10 seeds</button>
         <button class="btn btn--primary" type="button" id="export">Download record</button>
         <p class="rec__note" id="export-status" role="status"></p>
-        <p class="rec__note" id="motion-note" hidden>Autoplay is off for reduced motion. Use Previous and Next to move through seeds.</p>
+        <p class="rec__note" id="motion-note" hidden>Automatic playback is off because reduced motion is enabled. Use Previous and Next to browse the seeds.</p>
       </div>
     </div>
     <div class="rec__body">
