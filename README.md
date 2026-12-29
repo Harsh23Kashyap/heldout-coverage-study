@@ -1,5 +1,9 @@
 # Savage coverage drops on held-out rows
 
+[Open the website](https://harsh-heldout-coverage-study.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/heldout-coverage-study)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md)
+
 An independent reproduction and extension of "Stress-Testing ML Pipelines with Adversarial Data Corruption" (Savage) by Zhu, Xu, Lorenzi, Glavic and Salimi, PVLDB 18(11):4668-4681, 2025 (arXiv 2506.01230). Not affiliated with or endorsed by its authors.
 
 ## The question
